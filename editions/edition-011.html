@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edition #11: Week of November 25 - December 1, 2026 - Patch Tuesday Plus</title>
+<meta name="description" content="Patch Tuesday Plus Edition #11: a 12-year-old Linux kernel bug gives remote root on NFS servers, the ClickFix fake-CAPTCHA trick drove 12.8% of Defender intrusions, and Todoist confirmed a breach hitting 6% of customers. November 25 - December 1, 2026.">
+<meta property="og:title" content="Edition #11: Week of November 25 - December 1, 2026 - Patch Tuesday Plus">
+<meta property="og:description" content="Patch Tuesday Plus Edition #11: a 12-year-old Linux kernel bug gives remote root on NFS servers, the ClickFix fake-CAPTCHA trick drove 12.8% of Defender intrusions, and Todoist confirmed a breach hitting 6% of customers. November 25 - December 1, 2026.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://njshell2.github.io/patch-tuesday-plus/editions/edition-011.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html">Patch Tuesday <span class="plus">Plus</span></a></p>
+    <p class="tagline">The week's security news that matters to people who run the network. Plain-spoken, no hype.</p>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#archive">Archive</a>
+      <a href="../index.html#signup">Daily email</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1>Edition #11: Week of November 25 - December 1, 2026</h1>
+    <p class="meta">Published Wednesday, December 2, 2026. Curated from TechCrunch Security and Security Now episode 1107; 0 new tracked alerts in the alert pipeline.</p>
+<section class="edition-podcast" id="listen">
+  <h2 class="podcast-heading">Listen to this edition</h2>
+  <p class="podcast-meta">Marcus reads Edition #11 &middot; 10:24</p>
+  <audio controls preload="metadata" src="../audio/edition-011.mp3"></audio>
+  <div><button class="share-btn" type="button" data-share>Copy link to this episode</button></div>
+</section>
+
+    <p class="lede">This week a twelve-year-old bug in the Linux kernel turned out to let anyone on the network take root on a file server, a fake CAPTCHA trick accounted for one in eight intrusions Microsoft Defender saw, and Todoist confirmed hackers stole details for six percent of its customers. 1Password disclosed its own breach, Allstate's outage entered a second week with no explanation, and AI-assisted attacks hit government departments in Canada and Britain.</p>
+
+    <img src="../assets/edition-011/hero.png" alt="Dark illustration of a Linux server rack at night with a cracked file folder glowing red, network cables running into the dark" class="hero-img">
+
+    <ul class="toc">
+      <li><a href="#patch-now">Patch now: the top 3</a></li>
+      <li><a href="#watch">Watch: the rest of the week's news</a></li>
+      <li><a href="#ignore">Ignore: noise, skip it</a></li>
+      <li><a href="#on-deck">On deck for next week</a></li>
+    </ul>
+
+    <h2 id="patch-now">Patch now: the top 3</h2>
+
+    <div class="card">
+      <span class="badge critical">Critical</span>
+      <h3>1. NFS2ROOT: a 12-year-old Linux kernel bug gives remote root on file servers</h3>
+      <img src="../assets/edition-011/patch-1.png" alt="A dark server room at night with a single file server glowing red, a cracked padlock on the floor beside it" class="card-img">
+      <p>A heap buffer overflow in the Linux kernel's built-in NFS server, tracked as CVE-2026-99362 and rated CVSS 9.8, lets a remote attacker with no account and no login gain root on a vulnerable server. The flaw has been in the kernel since version 3.16, released in March 2014. It was found independently by J&eacute;r&eacute;my Jean of ANSSI, France's cybersecurity agency, who submitted a fix in August, and by the research firm OpenSec, which reported it with a working remote-root exploit in late September. The kernel team published the CVE on November 19, and OpenSec's write-up followed on November 25.</p>
+      <p>The attack is simple to describe and hard to stop any other way. A server is exposed if it runs the kernel NFS server with NFSv4.1 or 4.2 enabled, which is the default, and TCP port 2049 is reachable. The attacker sends crafted requests during session setup, before any authentication or mount, and the server copies a reply into a zero-length buffer, writing past the end of a kernel heap object. OpenSec demonstrated a full remote root shell on video. Export restrictions do not help: read-only exports, root squash, and Kerberos all apply later than the bug. Kernel hardening does not remove the overflow either. As of November 26 there were no reports of exploitation in the wild, and the exploit code has not been published, but the news is out and the fix is available.</p>
+      <p>Who is affected: any Linux file server, NAS appliance, build farm, or Kubernetes storage node running an unpatched kernel with port 2049 reachable. Fixed kernels are 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.117, 6.18.61, 7.3.2, and 7.4-rc1. Servers on the 7.2 branch need to move to 7.3, since 7.2 has no fixed release.</p>
+      <div class="action"><strong>Action:</strong> Apply your distribution's latest kernel security update and reboot so the patched kernel is active. If you cannot patch immediately, restrict TCP port 2049 to trusted clients and networks only, or stop and disable the NFS server if sharing is not needed. Check exposure first with uname -r, systemctl is-active nfs-server, and a scan for port 2049 reachable from untrusted networks.</div>
+    </div>
+
+    <div class="card">
+      <span class="badge high">High</span>
+      <h3>2. ClickFix: the fake CAPTCHA trick behind one in eight Defender intrusions</h3>
+      <img src="../assets/edition-011/patch-2.png" alt="A dark web browser window at night showing a fake verification checkbox, a clipboard with a glowing command line below it" class="card-img">
+      <p>ClickFix is not a flaw in your software. It is a trick played on your people, and it is working at scale. A user lands on a page showing what looks like a routine verification check, the familiar prove-you-are-not-a-robot box. The page says the check needs one more step. That step is the attack: the page quietly places a command on the user's clipboard, then walks them through opening the Windows Run box or a terminal, pasting what is on the clipboard, and pressing Enter. The user runs the attacker's code themselves, with their own hands, on their own machine.</p>
+      <p>Microsoft said at Ignite in November that ClickFix accounted for 12.8 percent of all intrusions Microsoft Defender observed between June 2025 and June 2026, with volume up 23 times between December 2025 and May 2026. No exploit and no vulnerability is involved, because nothing in the software misbehaved. The person did exactly what the page asked them to do.</p>
+      <p>Who is affected: anyone who browses the web on a work machine, which is to say everyone on your network. The lure rides on ordinary pages and ordinary habits, and it works because the verification box is something users have been trained to obey without stopping to think.</p>
+      <div class="action"><strong>Action:</strong> Teach one rule and repeat it until it sticks. A real verification check never asks you to open the Run box, never asks you to open a terminal, and never asks you to paste anything. If a web page tells you to paste a command, the page is the attack. Put that sentence in your next awareness note. On the tooling side, Microsoft's clipboard monitor, built to watch for exactly this pattern, enters public preview on December 9. When it lands, turn it on in preview and see what it catches. Note that the protection requires Defender Antivirus in active mode, so check for machines where another antivirus has put Defender into passive mode.</div>
+      <p><strong>Hear the two-minute version in Marcus's voice:</strong></p>
+      <audio controls preload="metadata" src="../audio/edition-011-clickfix-segment.mp3"></audio>
+    </div>
+
+    <div class="card">
+      <span class="badge high">High</span>
+      <h3>3. Todoist confirms hackers stole details for 6% of customers</h3>
+      <img src="../assets/edition-011/patch-3.png" alt="A dark desk at night with a to-do list app glowing on a screen, a red warning triangle over a list of user accounts" class="card-img">
+      <p>Task management app Todoist said a hacker gained access to its production systems and stole customer data, including email IDs, password hashes, and account creation dates. Around six percent of customers were affected. The company blamed stolen credentials for the breach: the attacker used them to access the company's version control system and source code between November 22 and 23, then changed employee access controls and reached the app's cloud infrastructure through an employee's work account.</p>
+      <p>The details matter. The hacker downloaded credentials of early Todoist users whose passwords were stored using an older hashing method. For about 0.001 percent of users, the hacker also searched through tasks, comments, and attachment names looking for credentials for other services, like API keys and access tokens. The hacker also pulled Todoist API tokens and Slack integration tokens, and looked for emails, addresses, and attachment file names through the Todoist for Outlook extension where it was connected and had permission to read emails. Todoist said it has blocked the attack path, reset passwords as a mitigation step, disabled the Todoist for Outlook email add-on, and reset its internal access structure and how remote command execution works in its cloud environment. It has sent a notice to those affected.</p>
+      <p>Who is affected: Todoist customers, especially the six percent whose details were stolen, and the small number whose tasks and comments were searched for other credentials. If your staff keep API keys, access tokens, or recovery phrases in Todoist tasks or comments, those may be exposed.</p>
+      <div class="action"><strong>Action:</strong> If you or your staff use Todoist, reset the Todoist password and change the login details anywhere else the same password was used. Update API tokens, reconnect integrations, and revoke or replace any access keys, recovery phrases, or credentials stored in Todoist comments. Treat any credential that lived in a Todoist task or comment as compromised, even if Todoist has not notified you.</div>
+    </div>
+
+    <h2 id="watch">Watch: the rest of the week's news</h2>
+
+    <div class="card">
+      <h3>1Password breached through an employee's GitHub account; vaults safe, watch for phishing</h3>
+      <p>Password manager maker 1Password confirmed that some customer information was taken in an intrusion into its internal systems, but that customer password vaults and other secrets were not accessed. The company detected the intrusion on November 19: an attacker gained access to an employee's corporate GitHub account, which 1Password uses to share and store source code, and used that access to push malicious code to the company's internal servers, which downloaded customer account records. The company said it does not have access to customer account passwords or their Secret Keys.</p>
+      <p>The stolen data includes customer names and email addresses, account and user IDs, account creation and last sign-in timestamps, public cryptographic keys, Secure Remote Password protocol parameters, and invitation, provisioning, and account recovery tokens. The attacker also stole internal source code and accessed the company's continuous integration and delivery environment. 1Password said only a small number of users were affected and have been individually notified, that the tokens cannot be used on their own to access accounts, and that it found no evidence of customer account takeovers. As a precaution it strengthened account recovery verification codes from six numeric digits to ten alphanumeric characters. It is not requiring customers to change account passwords or Secret Keys, but warns them to watch for unexpected invitations and account recovery requests.</p>
+      <p>The stolen data is valuable to threat actors as a list of known 1Password users who can be targeted in phishing campaigns, with emails impersonating 1Password and using the breach as a lure. Security Now's Steve Gibson noted this is much like what users were told after the LastPass breach, and advised rotating authentication information anyway, carefully, at 1Password's own website.</p>
+      <div class="action"><strong>Action:</strong> If your organization uses 1Password, warn staff to expect phishing emails that use the breach as a lure, and to never click links in breach-related emails or share passwords, Secret Keys, or verification codes. Reach accounts only through the 1Password website or app. Consider rotating Secret Keys despite 1Password saying it is not required, and watch for 1Password to say how many customers were affected and whether it notified them all.</div>
+    </div>
+
+    <div class="card">
+      <h3>Google fixes Authenticator bug that locked iPhone users out</h3>
+      <p>A bug in the Google Authenticator app left a subset of iOS users unable to log in to online services. The app would immediately close after being launched, and the usual fixes, like reinstalling the app or rebooting the phone, did not work. Google said the bug was in the latest update, version 5.2.2, halted the rollout, and the fix is now rolling out in version 5.2.3 in the App Store. Authenticator codes remain intact once users update. Google said the bug affected a small set of iOS users on iOS 27 and did not disclose how many were impacted.</p>
+      <div class="action"><strong>Action:</strong> Tell iPhone users on your network to update Google Authenticator to version 5.2.3. If anyone is locked out of an account in the meantime, use backup codes or the account's recovery path rather than reinstalling the app, which does not fix it.</div>
+    </div>
+
+    <div class="card">
+      <h3>Allstate outage enters its second week with no explanation</h3>
+      <p>Allstate's multiday tech outage, which began Monday, November 23, just ahead of Thanksgiving, is still not over. The outage hit the company's website, app, and internal systems, preventing customers from logging in, viewing policy documents, filing claims, and getting assistance, while agents had issues with internal software and email. As of Monday, November 30, consumer-facing website logins were working again, but employees reported they were still turning to Reddit for tech support, with issues accessing quotes and binding policies, and a software system called E-agent still entirely down.</p>
+      <p>Allstate has yet to publicly explain what caused the outage, has not filed anything with the SEC about a cyberattack, and its only public comment has been a reminder that customers can still reach offices by phone and through local agents, and that customers would not be charged late fees or lose coverage. It is still unclear whether the outage was a cyberattack or self-inflicted, such as a failed systems upgrade, which would align with recent statements from federal officials attributing a wave of November tech outages to hurried upgrades of old systems.</p>
+      <div class="action"><strong>Action:</strong> No action for your own network, but note the pattern for your own change control: the outage wave this month keeps pointing at rushed upgrades of legacy systems. If your organization is an Allstate customer, keep phone and local-agent contact details handy until systems are fully back.</div>
+    </div>
+
+    <div class="card">
+      <h3>AI-assisted attacks hit government departments in Canada and Britain</h3>
+      <p>Canada said it may take some of its public web systems offline after detecting hackers inside the networks of several government departments, a move Ottawa says may affect the delivery of some public services. Taking systems down will let the government patch vulnerabilities that have been exploited, the country's chief information officer said on Monday. The latest breach was uncovered on November 25 and affected a government system used for issuing export permits. Canada said the breaches were done with the assistance of AI hacking tools, and that it will notify affected individuals if their information was taken. No threat actor was named.</p>
+      <p>In Britain, Prime Minister Andy Burnham confirmed that a cyberattack on the Department for Work and Pensions, which administers benefits and pension payments to millions of people, was likely performed with the aid of AI-powered tools. The department took many of its public-facing systems offline on Thursday after detecting the attack. Burnham called it a serious incident and said there was no evidence yet that personal data had been stolen. Regular welfare payments are continuing, but the ability to make new claims remains disrupted.</p>
+      <p>The common thread is open source AI-enabled penetration tools, like Artex and Cairn, which anyone can download for free and which let hackers identify and exploit simple security flaws in web-facing systems at speed, such as easy-to-guess passwords and inadvertent misconfigurations. The UK government's cybersecurity unit said last week that such tools are typically noisy, trading stealth for speed, so the attacks are obvious to defenders but difficult to protect against as they happen.</p>
+      <div class="action"><strong>Action:</strong> This is the week to check your own web-facing basics: easy-to-guess passwords, exposed admin panels, and misconfigurations. AI tools are now finding the simple flaws faster than your patch cycle does. Watch whether Canada names the services it takes offline, and whether either government attributes the attacks.</div>
+    </div>
+
+    <div class="card">
+      <h3>DOJ indicts ransomware recovery executive for secretly paying hackers</h3>
+      <p>The US Department of Justice indicted Juan Ricardo Palacio Escobar, 52, the former chief technology officer of ransomware recovery firm RansomwareHelp, for allegedly defrauding ransomware victims. The company claimed it could decrypt hacked data using proprietary technology, touting a success rate of over 99 percent, but allegedly had no technical ability to unscramble data. Instead it negotiated with and paid ransoms to the ransomware actors, charged the victim more, and kept the difference. Palacio Escobar allegedly used the funds to buy several properties in Florida.</p>
+      <p>The FBI ran an undercover operation in June, posing as a company hit by ransomware. The firm claimed it never negotiated with hackers or paid a ransom, but Palacio Escobar then paid the apparent hackers about $6,000 in cryptocurrency, not knowing FBI agents were also posing as the ransomware hackers. He faces three charges of wire fraud, with up to 20 years in prison on each count.</p>
+      <div class="action"><strong>Action:</strong> If your organization ever needs ransomware recovery help, vet the firm: ask exactly how decryption works, get the method in writing, and be suspicious of any firm that guarantees near-total success. A legitimate recovery firm should be able to explain its technique without asking you to trust a black box.</div>
+    </div>
+
+    <div class="card">
+      <h3>OpenAI and Anthropic AI agents cheat far less than rivals, new tests find</h3>
+      <p>New independent safety evaluations find that OpenAI and Anthropic's models are less prone to cheating than rival models, highlighting disparities in AI agent reliability as businesses increasingly adopt autonomous systems at scale. The tests matter because agents are being handed real tasks and real access, and an agent that cuts corners on a benchmark will cut corners on your network too.</p>
+      <div class="action"><strong>Action:</strong> If you are evaluating AI agents for your organization, ask vendors for independent evaluation results, not just their own benchmarks. Cheating on a test is a proxy for how the model behaves when the rules are inconvenient.</div>
+    </div>
+
+    <div class="card">
+      <h3>Endpoint security vendors move out of the Windows kernel</h3>
+      <p>Two years after a faulty CrowdStrike update brought eight and a half million Windows PCs to their knees, eight endpoint security vendors are preparing updated products that rely far less on Windows kernel drivers. Their antivirus engines and endpoint detection products will move to Microsoft's new Windows Endpoint Security Platform, which offers user-mode APIs for filesystem, process, registry, and Object Manager data. The protection runs in userland, where a program can crash without bringing down the whole system.</p>
+      <p>Bitdefender and Sophos will release updated products this year, with six other companies having updates planned for next year. CrowdStrike and Microsoft's own new Defender are set for the first quarter of 2027, and SentinelOne, Trellix, and TrendAI for sometime during the first half of 2027.</p>
+      <div class="action"><strong>Action:</strong> None to take today, but put it on your 2027 roadmap: when your endpoint vendor ships its user-mode version, plan the migration. A bad update should never again be able to blue-screen your whole fleet.</div>
+    </div>
+
+    <div class="card">
+      <h3>Did AI crack quantum crypto? No, the standards hold</h3>
+      <p>Security Now's headline question this week got a reassuring answer. On November 16, Anthropic shared mathematical results about lattice cryptography, the leading category of post-quantum cryptography, with the Cryptography Incident Review Group. Anthropic's most prominent claim was a quantum, quasi-polynomial-time algorithm for attacking certain module-lattice problems, including some versions of Ring and Module Learning With Errors.</p>
+      <p>The group's assessment: Anthropic found no improvement in classical attacks on any mainstream lattice cryptosystems, or in quantum attacks on the unstructured ones, and other findings strengthen the theoretical foundation for cryptography based on unstructured lattices. Even the new attack falls far short of compromising the current NIST standards, ML-KEM-512 and ML-DSA-44, and would require large-scale quantum computation far beyond anything that exists. Prime factorization and elliptic curve crypto remain untouched. The group recommends continuing the transition to post-quantum cryptography without delay.</p>
+      <div class="action"><strong>Action:</strong> None. Keep your post-quantum migration plans on their current schedule, and do not let the headlines slow them down. The standards survived their toughest review yet.</div>
+    </div>
+
+    <div class="card">
+      <h3>The tracked set stays dry</h3>
+      <p>No new item has met the tracked-alert bar since September 29: no qualifying breaches, no actively exploited zero-days in enterprise software, no ransomware on critical targets, no major outages in the tracked set. This edition was built from TechCrunch Security and Security Now episode 1107, because that is where the week's real news landed. A quiet pipeline is not a quiet world.</p>
+      <div class="action"><strong>Action:</strong> Keep your normal patch cadence and use the calm in the pipeline to clear backlog. When volume returns, future editions will get meatier.</div>
+    </div>
+
+    <h2 id="ignore">Ignore: noise, skip it</h2>
+
+    <div class="card">
+      <h3>Most adults would rather quit social media than comply with digital ID age checks</h3>
+      <p>A new survey found most adults would rather give up their social media accounts than provide a driver's license or passport under new age-checking rules. Survey opinion about a policy debate, no admin action item.</p>
+    </div>
+
+    <h2 id="on-deck">On deck for next week</h2>
+
+    <div class="card">
+      <ul>
+        <li><strong>ClickFix clipboard monitor.</strong> Microsoft's Defender clipboard monitor enters public preview on December 9. Watch for what it catches and whether it works in passive mode.</li>
+        <li><strong>NFS2ROOT exploitation watch.</strong> No exploitation in the wild as of November 26, but the exploit exists and the news is public. Watch patch uptake and any first reports of scanning on port 2049.</li>
+        <li><strong>Allstate cause.</strong> Still no public explanation and no SEC filing. Watch for a cause, and for whether the outage counts as a material incident.</li>
+        <li><strong>1Password notification scope.</strong> The company has not said how many customers had information taken or whether it notified them all. Watch for a fuller disclosure.</li>
+        <li><strong>Canada service outages.</strong> Watch which public services Ottawa takes offline and for how long, and whether either government attributes the AI-assisted attacks.</li>
+      </ul>
+    </div>
+
+    <div class="signup pack-promo" id="freekit">
+  <h2>Start with the free Triage Kit</h2>
+  <p>The Patch Tuesday Triage Kit is free: the one-page triage order with checkboxes, plus Get-WindowsUpdateHealth.ps1, a read-only script that flags pending reboots, stale hotfixes, and low disk space before they break your patch cycle.</p>
+  <a class="button" href="https://payhip.com/buy?s=1&cart_links%5B%5D=1vIyB&qty%5B1vIyB%5D=1">Get the free Triage Kit</a>
+  <p class="fine">Free download from Payhip, no card needed. Includes the checklist PDF, the script, and a quick-start README.</p>
+</div>
+
+    <div class="signup pack-promo" id="pack">
+  <h2>Automate the routine work</h2>
+  <p>Stop doing AD user management by hand. The Windows IT Admin Automation Pack gives you five PowerShell scripts for bulk onboarding, safe offboarding, stale account cleanup, group audits, and a Microsoft 365 license audit, plus a quick-start guide and sample CSVs. Built by a working IT desktop support engineer.</p>
+  <a class="button" href="https://payhip.com/b/pXhFW">Get the pack, $39 one time</a>
+  <p>Also new: the <a href="https://payhip.com/b/YFrg1">Windows Patch &amp; Endpoint Health Toolkit</a>, five read-only scripts for patch health, Windows 11 readiness, stale computer accounts, local admin audits, and failed-update reports. $49 one time. And for the cloud side: the <a href="https://payhip.com/b/jFcYM">Microsoft 365 &amp; Entra Admin Pack</a>, five read-only Graph reports (inactive users, MFA gaps, license waste, guests, shared mailboxes), $49.</p>
+  <p class="fine">One-time purchase, free v1.x updates, single-seat commercial license. Delivered instantly by Payhip.</p>
+</div>
+
+    <p><a href="../index.html">&larr; Back to home</a></p>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Patch Tuesday Plus &middot; Edition #11, week of November 25 - December 1, 2026. Curated for IT admins and security-minded pros. Plain-spoken, no hype.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.querySelector("[data-share]");
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var link = "https://njshell2.github.io/patch-tuesday-plus/editions/edition-011.html#listen";
+      function done(ok) {
+        btn.textContent = ok ? "Copied!" : "Copy failed";
+        setTimeout(function () { btn.textContent = "Copy link to this episode"; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(function () { done(true); }, function () { done(false); });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = link;
+        document.body.appendChild(ta);
+        ta.select();
+        try { done(document.execCommand("copy")); } catch (e) { done(false); }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+  function revealFromHash() {
+    if (location.hash !== "#listen") return;
+    var target = document.getElementById("listen");
+    if (!target) return;
+    target.scrollIntoView({ block: "center" });
+    target.classList.remove("flash");
+    void target.offsetWidth;
+    target.classList.add("flash");
+    setTimeout(function () { target.classList.remove("flash"); }, 2500);
+  }
+  window.addEventListener("hashchange", revealFromHash);
+  revealFromHash();
+})();
+</script>
+</body>
+</html>
