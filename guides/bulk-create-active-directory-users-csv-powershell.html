@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk-create Active Directory users from a CSV with PowerShell | Patch Tuesday Plus</title>
+<meta name="description" content="Create AD user accounts in bulk from a CSV with PowerShell: the CSV layout, a username rule, New-ADUser, dry runs with WhatIf, and the traps (duplicate names, passwords, logging) that bite in production.">
+<meta property="og:title" content="Bulk-create Active Directory users from a CSV with PowerShell">
+<meta property="og:description" content="Create AD user accounts in bulk from a CSV with PowerShell: the CSV layout, a username rule, New-ADUser, dry runs with WhatIf, and the traps (duplicate names, passwords, logging) that bite in production.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://njshell2.github.io/patch-tuesday-plus/guides/bulk-create-active-directory-users-csv-powershell.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../styles.css">
+<style>
+pre { background: #0f1622; color: #dbe7f5; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; line-height: 1.5; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+p code, li code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand">Patch Tuesday <span class="plus">Plus</span></p>
+    <p class="tagline">The week's security news that matters to people who run the network. Plain-spoken, no hype.</p>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#archive">Archive</a>
+      <a href="../index.html#signup">Daily email</a>
+      <a href="../store.html">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1>Bulk-create Active Directory users from a CSV with PowerShell</h1>
+    <p class="lede">A class of new hires starts Monday, HR sends a spreadsheet, and somebody gets to click through the new-user wizard forty times. That somebody does not have to be you. Active Directory bulk onboarding from a CSV is one of the highest-return automations in Windows admin work, and the core of it is about fifteen lines of PowerShell.</p>
+
+    <h2>The problem, in plain words</h2>
+    <p>Manual onboarding is slow and inconsistent. Usernames get spelled two ways, the wrong OU gets picked, the "user must change password" box gets missed, and nobody writes down which accounts were actually created. The symptoms show up later: a help desk ticket per new hire, a login that does not match the email address, and no record when an auditor asks who created an account and when.</p>
+
+    <h2>The approach</h2>
+    <p><strong>Step 1: agree on the CSV.</strong> One row per person, with headers you control. A workable minimum is <code>FirstName, LastName, Department, Title, OU, Manager</code>. HR can fill that in from any HR system export.</p>
+    <p><strong>Step 2: pick a username rule and write it down.</strong> First initial plus last name is the classic. Whatever you pick, the script and the humans must use the same rule, or you will get jsmith, johns, and jsmith2 from three different admins.</p>
+    <p><strong>Step 3: create with New-ADUser, and dry-run first.</strong> The skeleton looks like this:</p>
+    <pre>Import-Module ActiveDirectory
+$users = Import-Csv .\newhires.csv
+foreach ($u in $users) {
+    $sam = ($u.FirstName.Substring(0,1) + $u.LastName).ToLower()
+    New-ADUser -Name "$($u.FirstName) $($u.LastName)" `
+        -GivenName $u.FirstName -Surname $u.LastName `
+        -SamAccountName $sam `
+        -UserPrincipalName "$sam@contoso.com" `
+        -Department $u.Department -Title $u.Title `
+        -AccountPassword (ConvertTo-SecureString "TempPass!234" -AsPlainText -Force) `
+        -ChangePasswordAtLogon $true -Enabled $true -WhatIf
+}</pre>
+    <p>Run it with <code>-WhatIf</code> first and read every line of output. Only take the flag off when the dry run creates exactly the accounts you expected, in the places you expected.</p>
+    <p><strong>Step 4: log everything.</strong> For each row, write the username, the full name, success or failure, and why it failed, to a CSV with a timestamp. That log is your answer to "did the account get made?" for the next year.</p>
+
+    <h2>Where the simple version breaks down</h2>
+    <ul>
+      <li><strong>Duplicate names.</strong> The third John Smith breaks the naive loop. Production code checks whether the username exists and appends a number or a middle initial, every time, the same way.</li>
+      <li><strong>The temporary password.</strong> A hardcoded password in a script is a finding waiting to happen. Generate a random one per user, show it once, and hand it over through your password manager, never by email.</li>
+      <li><strong>Partial failures.</strong> If row 23 of 40 fails, you need to know which 39 succeeded and be able to rerun just the failures. That means per-row error handling, not one big try/catch.</li>
+      <li><strong>Managers and OUs.</strong> Setting the Manager attribute takes a distinguished name lookup, and accounts created in the wrong OU miss the group policies that make the first login work.</li>
+    </ul>
+    <p>None of that is hard, but all of it has to be written, tested, and kept somewhere safe. That is the difference between a snippet and a tool.</p>
+
+    <h2>Related guides</h2>
+    <ul>
+      <li><a href="offboard-active-directory-user-safely.html">Offboard an Active Directory user safely</a></li>
+      <li><a href="audit-active-directory-group-membership.html">Audit Active Directory group membership with PowerShell</a></li>
+      <li><a href="find-stale-active-directory-user-accounts.html">Find stale Active Directory user accounts with PowerShell</a></li>
+      <li><a href="../store.html">The full store: every pack and printable</a></li>
+    </ul>
+
+    <div class="signup pack-promo">
+      <h2>The complete toolkit</h2>
+      <p>This guide teaches the approach. The Windows IT Admin Automation Pack is the finished version: five commented PowerShell scripts (bulk onboarding, stale account audit, M365 license audit, safe offboarding, group audit) with the error handling, logging, CSV exports, and dry-run modes worked out, plus a Quick-Start Guide and sample CSVs.</p>
+      <a class="button" href="https://payhip.com/b/pXhFW">Get the pack, $39 one time</a>
+      <p class="fine">One-time purchase, free v1.x updates, single-seat commercial license. Delivered instantly by Payhip.</p>
+    </div>
+
+    <div class="signup pack-promo">
+      <h2>Start with the free Triage Kit</h2>
+      <p>The Patch Tuesday Triage Kit is free: the one-page triage order with checkboxes, plus Get-WindowsUpdateHealth.ps1, a read-only script that flags pending reboots, stale hotfixes, and low disk space before they break your patch cycle.</p>
+      <a class="button" href="https://payhip.com/b/1vIyB">Get the free Triage Kit</a>
+      <p class="fine">Free download from Payhip, no card needed.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Patch Tuesday Plus &middot; Published every Tuesday. Curated for IT admins and security-minded pros.</p>
+  </div>
+</footer>
+
+</body>
+</html>
