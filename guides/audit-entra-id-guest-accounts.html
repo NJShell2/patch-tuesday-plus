@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit Entra ID guest accounts with PowerShell | Patch Tuesday Plus</title>
+<meta name="description" content="Audit Entra ID guest accounts with Graph PowerShell: list every guest, see invitation state and staleness, and find the project access that was never reviewed again.">
+<meta property="og:title" content="Audit Entra ID guest accounts with PowerShell">
+<meta property="og:description" content="Audit Entra ID guest accounts with Graph PowerShell: list every guest, see invitation state and staleness, and find the project access that was never reviewed again.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://njshell2.github.io/patch-tuesday-plus/guides/audit-entra-id-guest-accounts.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../styles.css">
+<style>
+pre { background: #0f1622; color: #dbe7f5; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; line-height: 1.5; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+p code, li code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand">Patch Tuesday <span class="plus">Plus</span></p>
+    <p class="tagline">The week's security news that matters to people who run the network. Plain-spoken, no hype.</p>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#archive">Archive</a>
+      <a href="../index.html#signup">Daily email</a>
+      <a href="../store.html">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1>Audit Entra ID guest accounts with PowerShell</h1>
+    <p class="lede">Guest accounts are favors that never expire. A vendor needed access for one project in 2024, a partner needed one folder, and the accounts are still there: enabled, licensed in some cases, and owned by nobody. An Entra ID guest audit lists every external account, how it got there, and whether it has been seen since.</p>
+
+    <h2>The problem, in plain words</h2>
+    <p>The symptoms: the guest count grows every quarter and never shrinks, invitations sit "pending acceptance" for a year, and nobody can answer "which external people can reach our SharePoint?" Guest access is legitimate and useful; unreviewed guest access is an open door with a welcome mat.</p>
+
+    <h2>The approach</h2>
+    <p><strong>Step 1: list every guest with the fields that matter.</strong></p>
+    <pre>Connect-MgGraph -Scopes "User.Read.All","AuditLog.Read.All"
+Get-MgUser -All -Filter "userType eq 'Guest'" `
+    -Property displayName, mail, createdDateTime, externalUserState, signInActivity |
+    Sort-Object CreatedDateTime |
+    Select-Object DisplayName, Mail, CreatedDateTime, ExternalUserState</pre>
+    <p><strong>Step 2: split the list by invitation state.</strong> <code>ExternalUserState</code> separates accepted guests from invitations that were never accepted. A pending invitation older than your project is not a guest, it is litter, and it can be deleted without a meeting.</p>
+    <p><strong>Step 3: apply a staleness line.</strong> With Entra ID P1 or P2, signInActivity shows the last time each guest actually showed up. Guests with no sign-in in 180 days go on the review list: sponsor confirms the need, or the account goes.</p>
+    <p><strong>Step 4: ask the sponsor question.</strong> Every surviving guest should have a named internal sponsor and a reason that is still true. The audit produces the list; the sponsors produce the decisions.</p>
+
+    <h2>Where the manual way breaks down</h2>
+    <ul>
+      <li><strong>The portal buries guests among users.</strong> Filtering the user list by type works until you need dates, states, and activity in one export.</li>
+      <li><strong>Guests hide in groups and SharePoint.</strong> The account list is step one; the access a guest actually holds lives in group memberships and sharing links, which the review has to spot-check.</li>
+      <li><strong>Nobody deletes the sponsor's guests.</strong> When the internal sponsor leaves, their guests become orphans. The audit should flag guests whose trail has gone cold entirely.</li>
+    </ul>
+
+    <h2>Related guides</h2>
+    <ul>
+      <li><a href="find-inactive-microsoft-365-users.html">Find inactive Microsoft 365 users with Graph PowerShell</a></li>
+      <li><a href="check-mfa-status-microsoft-365.html">Check MFA registration status for Microsoft 365 users</a></li>
+      <li><a href="shared-mailbox-permissions-report.html">Report shared mailbox permissions in Exchange Online</a></li>
+      <li><a href="../store.html">The full store: every pack and printable</a></li>
+    </ul>
+
+    <div class="signup pack-promo">
+      <h2>The complete toolkit</h2>
+      <p>This guide teaches the approach. The Microsoft 365 &amp; Entra Admin Pack is the finished version: five read-only PowerShell reports (inactive users, MFA status, license assignment audit, Entra guests, shared mailboxes) with the Graph permissions, pagination, CSV exports, and staleness flags worked out, plus a Quick-Start Guide with the monthly review rhythm.</p>
+      <a class="button" href="https://payhip.com/b/jFcYM">Get the pack, $49 one time</a>
+      <p class="fine">One-time purchase, single-organization license. Every script only reads, exports CSV, and disconnects. Delivered instantly by Payhip.</p>
+    </div>
+
+    <div class="signup pack-promo">
+      <h2>Start with the free Triage Kit</h2>
+      <p>The Patch Tuesday Triage Kit is free: the one-page triage order with checkboxes, plus Get-WindowsUpdateHealth.ps1, a read-only script that flags pending reboots, stale hotfixes, and low disk space before they break your patch cycle.</p>
+      <a class="button" href="https://payhip.com/b/1vIyB">Get the free Triage Kit</a>
+      <p class="fine">Free download from Payhip, no card needed.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Patch Tuesday Plus &middot; Published every Tuesday. Curated for IT admins and security-minded pros.</p>
+  </div>
+</footer>
+
+</body>
+</html>
