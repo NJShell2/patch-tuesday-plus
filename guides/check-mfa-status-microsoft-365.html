@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check MFA registration status for every Microsoft 365 user | Patch Tuesday Plus</title>
+<meta name="description" content="Check MFA status for all Microsoft 365 users with Graph PowerShell: use the user registration details report (the reliable source), surface admins without MFA first, and export it.">
+<meta property="og:title" content="Check MFA registration status for every Microsoft 365 user">
+<meta property="og:description" content="Check MFA status for all Microsoft 365 users with Graph PowerShell: use the user registration details report (the reliable source), surface admins without MFA first, and export it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://njshell2.github.io/patch-tuesday-plus/guides/check-mfa-status-microsoft-365.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../styles.css">
+<style>
+pre { background: #0f1622; color: #dbe7f5; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; line-height: 1.5; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+p code, li code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand">Patch Tuesday <span class="plus">Plus</span></p>
+    <p class="tagline">The week's security news that matters to people who run the network. Plain-spoken, no hype.</p>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#archive">Archive</a>
+      <a href="../index.html#signup">Daily email</a>
+      <a href="../store.html">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1>Check MFA registration status for every Microsoft 365 user</h1>
+    <p class="lede">"MFA is on" is a policy statement. The question an auditor asks is narrower: which specific users have not registered a method yet, and are any of them admins? Microsoft Graph has a report built exactly for that, and it is not the per-user cmdlet most older blog posts still show.</p>
+
+    <h2>The problem, in plain words</h2>
+    <p>The symptoms: MFA is "required" by policy, but new starters work for weeks before anyone checks, a handful of legacy accounts were never enrolled, and the one account with Global Admin that predates the policy is the one nobody looked at. Attackers do not need everyone to be unenrolled. They need one.</p>
+
+    <h2>The approach</h2>
+    <p><strong>Step 1: use the registration details report.</strong> The old per-user MFA state (the StrongAuthenticationRequirements era) is deprecated and does not reflect modern registration. The reliable source is the authentication methods user registration details report in Graph:</p>
+    <pre>Connect-MgGraph -Scopes "AuditLog.Read.All"
+Get-MgReportAuthenticationMethodUserRegistrationDetail |
+    Where-Object { -not $_.IsMfaRegistered } |
+    Select-Object UserPrincipalName, IsAdmin, IsMfaCapable, IsMfaRegistered |
+    Sort-Object IsAdmin -Descending</pre>
+    <p><strong>Step 2: read the columns properly.</strong> <code>IsMfaRegistered</code> says a method exists. <code>IsMfaCapable</code> says the user could complete an MFA challenge with what they have. The report also carries which methods were registered, so "registered with SMS only" is visible as its own, weaker category.</p>
+    <p><strong>Step 3: sort admins to the top.</strong> An unenrolled standard user is a ticket. An unenrolled admin is the finding. Every review should start there.</p>
+    <p><strong>Step 4: export and date it.</strong> This report is made to be rerun monthly; the trend (unenrolled count going down, staying down) is the evidence that the policy is real.</p>
+    <p>The report requires Entra ID P1 or P2, like all sign-in and registration reporting. That is a Microsoft licensing requirement, not a tool limitation.</p>
+
+    <h2>Where the manual way breaks down</h2>
+    <ul>
+      <li><strong>The portal does not export well.</strong> The per-user MFA page in the admin portal is a clicking exercise, and screenshots are not an audit trail.</li>
+      <li><strong>Registered is not the same as strong.</strong> A complete review separates "has any method" from "has a phishing-resistant method" for the accounts that matter most.</li>
+      <li><strong>Shared and service accounts.</strong> Some accounts cannot do interactive MFA at all. They need compensating controls and a written exception, both of which start with them showing up on this list.</li>
+    </ul>
+
+    <h2>Related guides</h2>
+    <ul>
+      <li><a href="find-inactive-microsoft-365-users.html">Find inactive Microsoft 365 users with Graph PowerShell</a></li>
+      <li><a href="audit-entra-id-guest-accounts.html">Audit Entra ID guest accounts with PowerShell</a></li>
+      <li><a href="microsoft-365-license-assignment-audit.html">Microsoft 365 license assignment audit: purchased vs. consumed</a></li>
+      <li><a href="../store.html">The full store: every pack and printable</a></li>
+    </ul>
+
+    <div class="signup pack-promo">
+      <h2>The complete toolkit</h2>
+      <p>This guide teaches the approach. The Microsoft 365 &amp; Entra Admin Pack is the finished version: five read-only PowerShell reports (inactive users, MFA status, license assignment audit, Entra guests, shared mailboxes) with the Graph permissions, pagination, CSV exports, and staleness flags worked out, plus a Quick-Start Guide with the monthly review rhythm.</p>
+      <a class="button" href="https://payhip.com/b/jFcYM">Get the pack, $49 one time</a>
+      <p class="fine">One-time purchase, single-organization license. Every script only reads, exports CSV, and disconnects. Delivered instantly by Payhip.</p>
+    </div>
+
+    <div class="signup pack-promo">
+      <h2>Start with the free Triage Kit</h2>
+      <p>The Patch Tuesday Triage Kit is free: the one-page triage order with checkboxes, plus Get-WindowsUpdateHealth.ps1, a read-only script that flags pending reboots, stale hotfixes, and low disk space before they break your patch cycle.</p>
+      <a class="button" href="https://payhip.com/b/1vIyB">Get the free Triage Kit</a>
+      <p class="fine">Free download from Payhip, no card needed.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Patch Tuesday Plus &middot; Published every Tuesday. Curated for IT admins and security-minded pros.</p>
+  </div>
+</footer>
+
+</body>
+</html>
