@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edition #12: Week of December 2 - December 8, 2026 - Patch Tuesday Plus</title>
+<meta name="description" content="Patch Tuesday Plus Edition #12: Microsoft's record December Patch Tuesday fixes 1,329 flaws with two exploited zero-days, TeamViewer patches a CVSS 10 remote code flaw, and Android's December bulletin fixes critical flaws that need no user interaction. December 2 - December 8, 2026.">
+<meta property="og:title" content="Edition #12: Week of December 2 - December 8, 2026 - Patch Tuesday Plus">
+<meta property="og:description" content="Patch Tuesday Plus Edition #12: Microsoft's record December Patch Tuesday fixes 1,329 flaws with two exploited zero-days, TeamViewer patches a CVSS 10 remote code flaw, and Android's December bulletin fixes critical flaws that need no user interaction. December 2 - December 8, 2026.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://njshell2.github.io/patch-tuesday-plus/editions/edition-012.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html">Patch Tuesday <span class="plus">Plus</span></a></p>
+    <p class="tagline">The week's security news that matters to people who run the network. Plain-spoken, no hype.</p>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#archive">Archive</a>
+      <a href="../index.html#signup">Daily email</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1>Edition #12: Week of December 2 - December 8, 2026</h1>
+    <p class="meta">Published Wednesday, December 9, 2026. Curated from TechCrunch Security, Security Now episode 1108, Microsoft's December security release, and Google's December Android bulletin; 0 new tracked alerts in the alert pipeline.</p>
+<section class="edition-podcast" id="listen">
+  <h2 class="podcast-heading">Listen to this edition</h2>
+  <p class="podcast-meta">Marcus reads Edition #12 &middot; 11:13</p>
+  <audio controls preload="metadata" src="../audio/edition-012.mp3"></audio>
+  <div><button class="share-btn" type="button" data-share>Copy link to this episode</button></div>
+</section>
+
+    <p class="lede">Microsoft's December Patch Tuesday is the biggest in the company's history, with 1,329 fixes and two exploited zero-days, and the Exchange zero-day in the batch still has no patch. TeamViewer disclosed a CVSS 10 remote code flaw in its clients, Android's December bulletin fixed critical flaws that need no user interaction, and DoorDash confirmed hackers took data on more than 273 million customers. The week's crypto panic turned out to be mostly noise, and Allstate's CEO finally talked about the outage without explaining it.</p>
+
+    <img src="../assets/edition-012/hero.png" alt="Dark illustration of a server room at night during a massive software update, rows of racks glowing amber as patch progress bars climb" class="hero-img">
+
+    <ul class="toc">
+      <li><a href="#patch-now">Patch now: the top 3</a></li>
+      <li><a href="#watch">Watch: the rest of the week's news</a></li>
+      <li><a href="#ignore">Ignore: noise, skip it</a></li>
+      <li><a href="#on-deck">On deck for next week</a></li>
+    </ul>
+
+    <h2 id="patch-now">Patch now: the top 3</h2>
+
+    <div class="card">
+      <span class="badge critical">Critical</span>
+      <h3>1. December Patch Tuesday: a record 1,329 fixes, two exploited zero-days, and an Exchange flaw with no patch yet</h3>
+      <img src="../assets/edition-012/patch-1.png" alt="A dark office at night with a Windows server rack glowing red, an envelope icon cracked open above an Exchange mailbox" class="card-img">
+      <p>Microsoft's December 2026 Patch Tuesday, released December 8, is the largest in the company's history. The release addresses 1,329 vulnerabilities, including 105 rated Critical, with 78 remote code execution flaws, 26 elevation of privilege flaws, and one spoofing flaw among the Critical set. Two flaws were already exploited in the wild when the fixes shipped, and two more were publicly disclosed before the fix.</p>
+      <p>The worst of the batch is the one with no fix. CVE-2026-145693, a spoofing flaw rated CVSS 9.3 in Outlook on the web on Exchange Server Subscription Edition, is being exploited in the wild. CISA added it to its Known Exploited Vulnerabilities catalog on December 7, with a December 10 deadline for federal agencies. December's Exchange Server security update does not fix it. Until a permanent update ships, the only protection is the interim Content Security Policy mitigation delivered through the Exchange Emergency Mitigation Service or the Exchange On-premises Mitigation Tool. Exchange Server 2016 and 2019 are out of support and will not receive a fix.</p>
+      <p>The second exploited zero-day is CVE-2026-139934, a CVSS 9.8 elevation of privilege flaw in the Classic tiers of Azure API Management that lets an unauthenticated attacker carry out administrative operations, including secrets management. Microsoft fixed the platform flaw on the server side on November 19, and CISA added it to the KEV catalog on December 4 with a December 7 federal deadline. Any credentials that could have been taken before November 19 still work until they are rotated.</p>
+      <p>The third flaw to prioritize is CVE-2026-142748, a CVSS 9.8 remote code execution flaw in .NET Framework, dubbed NemesIIS. One unauthenticated HTTP request can run code on an IIS server with ASP.NET enabled, with no custom web application and no non-default configuration needed. It affects Windows Server 2012 through Windows Server 2025, and exploitation has already been recorded in the wild. OpenAI confirmed the flaw can also be exploited against a tested Exchange Server installation, and on SharePoint it needs an account with permission to add or edit site content. The release also fixes four CVSS 9.8 remote code execution flaws across Exchange Server and SharePoint Server, including CVE-2026-118158 and CVE-2026-132575 in Exchange and CVE-2026-130196 in SharePoint.</p>
+      <p>Who is affected: every Windows fleet, anyone running Exchange Server Subscription Edition on premises, anyone with IIS and ASP.NET Framework exposed, and anyone using Azure API Management Classic tiers.</p>
+      <div class="action"><strong>Action:</strong> Install the December updates and reboot so the fixes take effect. For Exchange Server Subscription Edition, apply the interim mitigation now through the Emergency Mitigation Service or the mitigation tool, and watch for the permanent update. If you use Azure API Management Classic tiers, rotate any secrets that existed before November 19. Put IIS servers with ASP.NET Framework at the front of the queue, since NemesIIS is already being exploited and takes one request.</div>
+    </div>
+
+    <div class="card">
+      <span class="badge critical">Critical</span>
+      <h3>2. TeamViewer: unauthenticated remote code execution, CVSS 10.0, update now</h3>
+      <img src="../assets/edition-012/patch-2.png" alt="A dark desk at night with a remote desktop session glowing on a monitor, a red warning triangle over a connection cable" class="card-img">
+      <p>A chain of vulnerabilities in TeamViewer Remote, Tensor, and ONE clients, tracked as CVE-2026-125690 and rated CVSS 10.0, lets an unauthenticated attacker achieve remote code execution. TeamViewer said it had no indication of active exploitation, but warned the flaw could let hackers remotely access devices over the internet and plant malicious software. Technical details are being withheld temporarily to reduce the risk of exploitation.</p>
+      <p>TeamViewer has put server-side protections in place, limiting affected versions to accept incoming connections only from people who have previously connected to them. The company said plainly that this protection does not replace the security update. In its alert to customers, TeamViewer recommended stopping the TeamViewer applications and services on affected devices until they are updated.</p>
+      <p>Who is affected: anyone running TeamViewer Full Client, Host, Quick Support, or Portable below version 15.84.7, plus older branches below their fixed releases, including 15.64.12 for Windows 7 and 8, 14.7.48883, and 13.2.36233. Remote access software is a favorite way in for attackers, and this one needs no password and no login.</p>
+      <div class="action"><strong>Action:</strong> Update every TeamViewer client to 15.84.7 or later, or to the fixed release for your branch. Stop the TeamViewer service on affected machines until the update is in. Then check for unmanaged installs: TeamViewer turns up on machines nobody remembers installing, and those are the ones that stay vulnerable.</div>
+    </div>
+
+    <div class="card">
+      <span class="badge critical">Critical</span>
+      <h3>3. Android December bulletin: critical flaws that need no user interaction</h3>
+      <img src="../assets/edition-012/patch-3.png" alt="A dark illustration of an Android phone at night on a desk, its screen glowing with a shield and a small red warning dot" class="card-img">
+      <p>Google published the December 2026 Android security bulletin on December 7. The most severe issue in it is a critical vulnerability in the System component that could lead to paired device escalation of privilege with no additional execution privileges needed, and no user interaction required for exploitation. Two critical elevation of privilege flaws sit in the System table: CVE-2026-55268 and CVE-2026-58820. A third critical entry, CVE-2026-59062, is a denial of service in Cell Broadcast, which Google's record describes as a logic error that could silently suppress emergency alert messages.</p>
+      <p>The bulletin defines two patch levels. Devices reporting a security patch level of 2026-12-01 or later address the platform issues in the bulletin, and devices reporting 2026-12-05 or later address all of the issues in it, including the Arm Mali, Imagination PowerVR, and Qualcomm component fixes. Google reports no active exploitation of the newly reported issues.</p>
+      <p>Who is affected: Android devices on versions 14 through 17, with the critical System entries hitting Android 15, 16, and 17. Pixels get the update first; other devices wait on their manufacturer.</p>
+      <div class="action"><strong>Action:</strong> Install the December update and confirm the security patch level reads 2026-12-05 or later. For a managed fleet, check patch levels in your MDM and chase the stragglers, especially any device still below 2026-12-01.</div>
+    </div>
+
+    <h2 id="watch">Watch: the rest of the week's news</h2>
+
+    <div class="card">
+      <h3>The crypto panic, explained: P-256 is being retired, nothing is broken today</h3>
+      <p>Since Thanksgiving, Silicon Valley has been gripped by fears that the encryption holding the internet together was broken. The short version is that it was not, but something real did happen underneath the noise. Anthropic researchers found weaknesses in some of the mathematics behind elliptic curve cryptography, specifically the P-256 curve that signs a large share of the world's TLS certificates, passkeys, and software updates. The Cryptography Incident Review Group, which assessed the findings, said the reported attack falls far short of compromising the current NIST standards and would require a scale of quantum computation it called galactic, on the order of 2 to the power of 1000 operations.</p>
+      <p>What turned a theoretical finding into a panic was messaging. A barebones website from the review group looked like a doomsday warning, Cloudflare chief executive Matthew Prince posted on X that people should assume anything using RSA or elliptic curve cryptography could be affected, and the NSA issued a statement on December 2 urging an immediate transition to post-quantum cryptography while citing an undisclosed weakness in an unspecified algorithm. OpenAI and Anthropic then released a joint statement saying the weaknesses are in the underlying mathematics and have always existed, and are not an immediate threat to the public. Nine tech giants, Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle, released a joint statement supporting the move to post-quantum cryptography. The 2031 deadline to roll out post-quantum encryption has not changed, though Cloudflare says it will be fully post-quantum by the end of 2027, and Google announced Chrome will stop trusting websites that rely on certain certificates starting in mid-March.</p>
+      <p>The one concrete change for admins is the P-256 retirement. Chrome and Edge will stop trusting certificates signed with P-256, which affects around 25 percent of unexpired certificates those browsers currently trust. More than 99 percent of those certificates will expire before the deadline anyway, so most of the web rolls off organically by renewing as P-384. Three quarters of the current exposure comes from a single intermediate certificate, Google Trust Services WE1, which Cloudflare hands to most of its customers. Let's Encrypt already uses P-384 for its roots and intermediates, so it needs no change. Security Now episode 1108, titled P-256: An Obituary, walks the full timeline and points to p256check.com, a free site that checks up to 20 sites at a time for P-256 in their certificate chains.</p>
+      <div class="action"><strong>Action:</strong> Check your public sites at p256check.com. If any certificate in the chain uses P-256, plan the renewal as P-384 before Chrome stops trusting them in mid-March. Keep your post-quantum migration plans on their current schedule. Do not cancel your weekend over this one.</div>
+    </div>
+
+    <div class="card">
+      <h3>DoorDash breach leaks data on more than 273 million users</h3>
+      <p>A cyberattack and data theft at DoorDash has affected more than 273 million customers, according to breach notification service Have I Been Pwned, which obtained a copy of the stolen data from a November breach. The leaked data includes customer names, email addresses, phone numbers, and the drop-off location and addresses of customers, which makes it particularly sensitive because it shows where people live or work.</p>
+      <p>DoorDash said hackers used AI tools to gain access, exploiting a vulnerability the company did not specify, and that it shut down the unauthorized access and patched the affected systems. The company said it has notified affected users. This is DoorDash's second known data breach: in 2019 it disclosed an incident in which hackers stole 4.9 million records relating to customers, workers, and merchants.</p>
+      <div class="action"><strong>Action:</strong> If staff use DoorDash with a work email address, warn them to expect phishing that uses their home address as the lure. Watch whether DoorDash disputes the 273 million figure or discloses more about the vulnerability.</div>
+    </div>
+
+    <div class="card">
+      <h3>Allstate CEO: the outage was necessary and intentional, still no cause given</h3>
+      <p>Allstate chief executive Tom Wilson told agency owners in an internal company video, obtained and verified by TechCrunch, that the insurer's multiweek tech outage was the result of a deliberate decision to shut down its systems. The outage began November 23, just before Thanksgiving. Wilson said it was necessary, done intentionally, and not a fat-finger mistake, and that the company's operational resilience plans worked. He never said what triggered the shutdown or whether the company experienced a cyberattack, saying that sharing certain information could let others circumvent Allstate's security measures.</p>
+      <p>Most systems were back online by November 30, after the company prioritized restoring claims operations, but eAgent and other internal systems were still down as of December 7, with agencies unable to quote insurance, bind policies, or access records. Allstate offered agencies financial assistance averaging around $2,000, based on the size of each agency's book of business. The company has still made no SEC filing about a material cybersecurity incident.</p>
+      <div class="action"><strong>Action:</strong> No action for your own network. Note the pattern for your own change control and incident communications: a deliberate shutdown with no explanation frustrates the people who depend on the systems just as much as an accident does.</div>
+    </div>
+
+    <div class="card">
+      <h3>LG battery plants restart after cyberattack shut all 15 down</h3>
+      <p>LG Energy Solution, the battery division of LG, preemptively shut down its network early on Sunday, December 6, after detecting a cyberattack, halting production at all 15 of its manufacturing facilities worldwide. By Monday afternoon local time, seven facilities had resumed production. As of 8 a.m. Korean time on Tuesday, 13 of the 15 had resumed. The affected facilities account for about $5.8 billion, or 32.4 percent, of the company's $18 billion annual revenue, and its customers include Tesla and GM.</p>
+      <p>The attack also hit LG's IT and cloud arm, LG CNS, which detected intrusion signals on December 6 in the virtual desktop infrastructure it manages for several LG affiliates. LG CNS shut down the affected systems, suspended employee access to cloud desktops, notified the Korea Internet and Security Agency, and said it had not identified any leaks of personal or customer information.</p>
+      <div class="action"><strong>Action:</strong> A supply chain note, not a patch. If your organization depends on LG batteries or components, check with your supplier on delivery impact. Watch for the remaining two facilities to restart and for any disclosure about how the attackers got in.</div>
+    </div>
+
+    <div class="card">
+      <h3>US banks caught sharing Social Security numbers with Reddit and X</h3>
+      <p>Security researchers Sam Jadali and Subham Chatterjee of Melurna analyzed their browsers' network traffic while filling out online applications to open accounts at several US banks. They found more than half a dozen banks sharing applicants' personal information, including email addresses, phone numbers, Social Security numbers, and in some cases driver's license numbers, with unrelated tech and advertising companies, including Reddit and X. The data was shared even if the applicant did not complete or submit the form.</p>
+      <p>The researchers notified eight banks. Only one took action. Northwest Bank, a Pennsylvania lender with more than 150 branches, had been sharing email addresses, phone numbers, Social Security numbers, driver's license numbers, and bank account and routing numbers with Reddit during an eight-week new customer campaign, and told TechCrunch it paused the campaign after the researchers reached out. CIT Bank, owned by First Citizens, one of the largest banks in the US, was sharing applicant data with X and an analytics company called Acoustic, and had not responded. Reddit says it prohibits advertisers from sending sensitive information and that collected data is hashed, but the researchers showed the hashes are easy to reverse, especially for numbers-only data like Social Security numbers. The FTC has long warned that hashing data does not anonymize it.</p>
+      <div class="action"><strong>Action:</strong> If your organization runs a website with third-party trackers on any form, audit exactly which fields get sent and where. Hashing is not anonymization, and a form that leaks data before it is submitted is a breach waiting for a headline.</div>
+    </div>
+
+    <div class="card">
+      <h3>LifeStance confirms breach after hackers mass-email patients claiming 2.1 million records</h3>
+      <p>A hacking group calling itself Redwire mass-emailed patients of LifeStance Health, an online telehealth platform used by more than 8,000 mental health providers, claiming to have stolen their personal information in a data breach. LifeStance confirmed to TechCrunch that it experienced a breach involving an unnamed third-party marketing vendor, and said it had no indication that patients' electronic health records were accessed. Its review of the incident is ongoing.</p>
+      <p>TechCrunch obtained a copy of the stolen data and verified a portion of it against public records. The data contains patient names, email addresses, phone numbers, referral sources, and in some records the name of the patient's mental health provider, plus thousands of patient reviews and customer support tickets, some containing sensitive information about patients and the care they received. The 2.1 million figure is the hackers' claim, not a confirmed count.</p>
+      <div class="action"><strong>Action:</strong> If your organization uses LifeStance, expect patient questions and point them to LifeStance's own notices. Treat the 2.1 million number as the hackers' claim until LifeStance confirms a scope.</div>
+    </div>
+
+    <div class="card">
+      <h3>The tracked set stays dry</h3>
+      <p>No new item has met the tracked-alert bar since September 29: no qualifying breaches, no actively exploited zero-days in enterprise software, no ransomware on critical targets, no major outages in the tracked set. This edition was built from TechCrunch Security, Security Now episode 1108, Microsoft's December security release, and Google's December Android bulletin, because that is where the week's real news landed. A quiet pipeline is not a quiet world.</p>
+      <div class="action"><strong>Action:</strong> Keep your normal patch cadence and use the calm in the pipeline to clear backlog. When volume returns, future editions will get meatier.</div>
+    </div>
+
+    <h2 id="ignore">Ignore: noise, skip it</h2>
+
+    <div class="card">
+      <h3>Flock lays off 28 percent of its staff</h3>
+      <p>Flock, the public safety company behind the license plate readers used by police departments, is laying off about 350 employees, more than a quarter of its staff, in its second workforce reduction in two months after an 18 percent buyout in October. Workforce news about a vendor, no admin action item.</p>
+    </div>
+
+    <h2 id="on-deck">On deck for next week</h2>
+
+    <div class="card">
+      <ul>
+        <li><strong>Exchange zero-day permanent fix.</strong> CVE-2026-145693 still has no patch. Watch for Microsoft's permanent update for Exchange Server Subscription Edition, and note the December 10 KEV deadline for federal agencies.</li>
+        <li><strong>NemesIIS exploitation watch.</strong> CVE-2026-142748 is already being exploited. Watch patch uptake on IIS servers with ASP.NET Framework and any reports of mass scanning.</li>
+        <li><strong>Chrome P-256 distrust.</strong> Chrome stops trusting P-256 certificates in mid-March. Watch for the exact date, and for Mozilla and Apple to state their positions.</li>
+        <li><strong>DoorDash scope.</strong> Watch whether DoorDash disputes Have I Been Pwned's figure of more than 273 million affected users, and whether it discloses the vulnerability the attackers used.</li>
+        <li><strong>Allstate cause.</strong> Still no public explanation and no SEC filing. Watch for a cause, and for whether the outage counts as a material incident.</li>
+        <li><strong>LG restart.</strong> Thirteen of fifteen facilities are back. Watch for the last two to restart and for any disclosure about the initial access.</li>
+      </ul>
+    </div>
+
+    <div class="signup pack-promo" id="freekit">
+  <h2>Start with the free Triage Kit</h2>
+  <p>The Patch Tuesday Triage Kit is free: the one-page triage order with checkboxes, plus Get-WindowsUpdateHealth.ps1, a read-only script that flags pending reboots, stale hotfixes, and low disk space before they break your patch cycle.</p>
+  <a class="button" href="https://payhip.com/buy?s=1&cart_links%5B%5D=1vIyB&qty%5B1vIyB%5D=1">Get the free Triage Kit</a>
+  <p class="fine">Free download from Payhip, no card needed. Includes the checklist PDF, the script, and a quick-start README.</p>
+</div>
+
+    <div class="signup pack-promo" id="pack">
+  <h2>Automate the routine work</h2>
+  <p>Stop doing AD user management by hand. The Windows IT Admin Automation Pack gives you five PowerShell scripts for bulk onboarding, safe offboarding, stale account cleanup, group audits, and a Microsoft 365 license audit, plus a quick-start guide and sample CSVs. Built by a working IT desktop support engineer.</p>
+  <a class="button" href="https://payhip.com/b/pXhFW">Get the pack, $39 one time</a>
+  <p>Also new: the <a href="https://payhip.com/b/YFrg1">Windows Patch &amp; Endpoint Health Toolkit</a>, five read-only scripts for patch health, Windows 11 readiness, stale computer accounts, local admin audits, and failed-update reports. $49 one time. And for the cloud side: the <a href="https://payhip.com/b/jFcYM">Microsoft 365 &amp; Entra Admin Pack</a>, five read-only Graph reports (inactive users, MFA gaps, license waste, guests, shared mailboxes), $49.</p>
+  <p class="fine">One-time purchase, free v1.x updates, single-seat commercial license. Delivered instantly by Payhip.</p>
+</div>
+
+    <p><a href="../index.html">&larr; Back to home</a></p>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Patch Tuesday Plus &middot; Edition #12, week of December 2 - December 8, 2026. Curated for IT admins and security-minded pros. Plain-spoken, no hype.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.querySelector("[data-share]");
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var link = "https://njshell2.github.io/patch-tuesday-plus/editions/edition-012.html#listen";
+      function done(ok) {
+        btn.textContent = ok ? "Copied!" : "Copy failed";
+        setTimeout(function () { btn.textContent = "Copy link to this episode"; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(function () { done(true); }, function () { done(false); });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = link;
+        document.body.appendChild(ta);
+        ta.select();
+        try { done(document.execCommand("copy")); } catch (e) { done(false); }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+  function revealFromHash() {
+    if (location.hash !== "#listen") return;
+    var target = document.getElementById("listen");
+    if (!target) return;
+    target.scrollIntoView({ block: "center" });
+    target.classList.remove("flash");
+    void target.offsetWidth;
+    target.classList.add("flash");
+    setTimeout(function () { target.classList.remove("flash"); }, 2500);
+  }
+  window.addEventListener("hashchange", revealFromHash);
+  revealFromHash();
+})();
+</script>
+</body>
+</html>
