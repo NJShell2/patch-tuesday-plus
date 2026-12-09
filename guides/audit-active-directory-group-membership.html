@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit Active Directory group membership with PowerShell | Patch Tuesday Plus</title>
+<meta name="description" content="Audit AD group membership with PowerShell: find empty and single-member groups, count members without choking on huge groups, and give every group an owner again.">
+<meta property="og:title" content="Audit Active Directory group membership with PowerShell">
+<meta property="og:description" content="Audit AD group membership with PowerShell: find empty and single-member groups, count members without choking on huge groups, and give every group an owner again.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://njshell2.github.io/patch-tuesday-plus/guides/audit-active-directory-group-membership.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../styles.css">
+<style>
+pre { background: #0f1622; color: #dbe7f5; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; line-height: 1.5; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+p code, li code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand">Patch Tuesday <span class="plus">Plus</span></p>
+    <p class="tagline">The week's security news that matters to people who run the network. Plain-spoken, no hype.</p>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#archive">Archive</a>
+      <a href="../index.html#signup">Daily email</a>
+      <a href="../store.html">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1>Audit Active Directory group membership with PowerShell</h1>
+    <p class="lede">Groups are how access actually spreads in Active Directory, and they drift. Projects end, the group stays. Someone gets added "temporarily" in 2022. A distribution list quietly becomes a security boundary. A group membership audit answers three questions: which groups are empty or nearly empty, which groups have no owner, and who is in the groups that matter.</p>
+
+    <h2>The problem, in plain words</h2>
+    <p>The symptoms: hundreds of groups and nobody who can say what half of them are for, access reviews that consist of shrugging at a spreadsheet, and the occasional scare when a "printers" group turns out to grant file share access. You cannot review what you cannot list, and the Users and Computers console is not a reporting tool.</p>
+
+    <h2>The approach</h2>
+    <p><strong>Step 1: count members for every group, smallest first.</strong> Empty and single-member groups are the fastest wins in the whole audit:</p>
+    <pre>Import-Module ActiveDirectory
+Get-ADGroup -Filter * | ForEach-Object {
+    $members = @(Get-ADGroupMember -Identity $_.DistinguishedName -ErrorAction SilentlyContinue)
+    [pscustomobject]@{ Group = $_.Name; Members = $members.Count }
+} | Where-Object { $_.Members -lt 2 } | Sort-Object Members, Group</pre>
+    <p><strong>Step 2: add the ownership columns.</strong> For each group, pull <code>ManagedBy</code> and <code>whenChanged</code>. A group with no manager and no change in two years is a cleanup candidate and a conversation starter, in that order.</p>
+    <p><strong>Step 3: review the sensitive groups by name.</strong> Domain Admins, Enterprise Admins, Backup Operators, and your VPN and file-share groups get a member-by-member read, not a count.</p>
+    <p><strong>Step 4: export the whole thing to CSV and date it.</strong> The audit is a snapshot; running it quarterly and diffing the snapshots is where the real value shows up.</p>
+
+    <h2>Where the simple version breaks down</h2>
+    <ul>
+      <li><strong>Foreign security principals.</strong> <code>Get-ADGroupMember</code> throws on groups containing objects from trusted domains it cannot resolve. One bad group kills a naive loop; the audit has to catch, note, and continue.</li>
+      <li><strong>The 1,500-member wall.</strong> The member attribute is returned in ranges for very large groups. Counts taken the lazy way silently cap out; the counting has to use the cmdlet's full enumeration.</li>
+      <li><strong>Nested groups.</strong> A group with three members can effectively grant access to three hundred people through nesting. Serious reviews expand nesting for the sensitive groups.</li>
+      <li><strong>Stale is a judgment call.</strong> Pair membership counts with last-change dates and owners, so "unused" is a finding, not a guess.</li>
+    </ul>
+
+    <h2>Related guides</h2>
+    <ul>
+      <li><a href="find-stale-active-directory-user-accounts.html">Find stale Active Directory user accounts with PowerShell</a></li>
+      <li><a href="offboard-active-directory-user-safely.html">Offboard an Active Directory user safely</a></li>
+      <li><a href="bulk-create-active-directory-users-csv-powershell.html">Bulk-create Active Directory users from a CSV with PowerShell</a></li>
+      <li><a href="../store.html">The full store: every pack and printable</a></li>
+    </ul>
+
+    <div class="signup pack-promo">
+      <h2>The complete toolkit</h2>
+      <p>This guide teaches the approach. The Windows IT Admin Automation Pack is the finished version: five commented PowerShell scripts (bulk onboarding, stale account audit, M365 license audit, safe offboarding, group audit) with the error handling, logging, CSV exports, and dry-run modes worked out, plus a Quick-Start Guide and sample CSVs.</p>
+      <a class="button" href="https://payhip.com/b/pXhFW">Get the pack, $39 one time</a>
+      <p class="fine">One-time purchase, free v1.x updates, single-seat commercial license. Delivered instantly by Payhip.</p>
+    </div>
+
+    <div class="signup pack-promo">
+      <h2>Start with the free Triage Kit</h2>
+      <p>The Patch Tuesday Triage Kit is free: the one-page triage order with checkboxes, plus Get-WindowsUpdateHealth.ps1, a read-only script that flags pending reboots, stale hotfixes, and low disk space before they break your patch cycle.</p>
+      <a class="button" href="https://payhip.com/b/1vIyB">Get the free Triage Kit</a>
+      <p class="fine">Free download from Payhip, no card needed.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Patch Tuesday Plus &middot; Published every Tuesday. Curated for IT admins and security-minded pros.</p>
+  </div>
+</footer>
+
+</body>
+</html>
