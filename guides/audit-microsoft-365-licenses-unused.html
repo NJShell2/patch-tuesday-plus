@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit Microsoft 365 licenses and find the unused ones with PowerShell | Patch Tuesday Plus</title>
+<meta name="description" content="Audit Microsoft 365 licenses with Microsoft Graph PowerShell: compare purchased vs. consumed per SKU, then find the unused licenses still assigned to disabled and departed users.">
+<meta property="og:title" content="Audit Microsoft 365 licenses and find the unused ones with PowerShell">
+<meta property="og:description" content="Audit Microsoft 365 licenses with Microsoft Graph PowerShell: compare purchased vs. consumed per SKU, then find the unused licenses still assigned to disabled and departed users.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://njshell2.github.io/patch-tuesday-plus/guides/audit-microsoft-365-licenses-unused.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../styles.css">
+<style>
+pre { background: #0f1622; color: #dbe7f5; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; line-height: 1.5; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+p code, li code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand">Patch Tuesday <span class="plus">Plus</span></p>
+    <p class="tagline">The week's security news that matters to people who run the network. Plain-spoken, no hype.</p>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#archive">Archive</a>
+      <a href="../index.html#signup">Daily email</a>
+      <a href="../store.html">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1>Audit Microsoft 365 licenses and find the unused ones with PowerShell</h1>
+    <p class="lede">Microsoft 365 licenses leak money quietly. A license stays assigned when someone leaves, when a disabled account is never cleaned up, and when a user ends up holding two SKUs that overlap. A license audit with Microsoft Graph PowerShell shows the whole picture in minutes: what you bought, what is assigned, and where the two disagree.</p>
+
+    <h2>The problem, in plain words</h2>
+    <p>The symptoms are familiar: the license count in the admin portal never quite matches the invoice, renewals get approved on last year's numbers, and every department swears it needs more seats while paid licenses sit assigned to people who left in the spring. At E3 or E5 prices, a few dozen stranded licenses are a real line item.</p>
+
+    <h2>The approach</h2>
+    <p><strong>Step 1: get the tenant-level table.</strong> Purchased versus consumed, per SKU:</p>
+    <pre>Connect-MgGraph -Scopes "Organization.Read.All","User.Read.All"
+Get-MgSubscribedSku -All | Select-Object SkuPartNumber,
+    @{n="Purchased"; e={ $_.PrepaidUnits.Enabled }},
+    ConsumedUnits</pre>
+    <p>If ConsumedUnits is lower than Purchased, you own licenses nobody has. If it is equal, the waste is hiding one level down, in who holds them.</p>
+    <p><strong>Step 2: list assignments per user.</strong> Pull every user with their assigned licenses and account state:</p>
+    <pre>Get-MgUser -All -Property displayName, userPrincipalName, accountEnabled, assignedLicenses -PageSize 999 |
+    Where-Object { $_.AssignedLicenses.Count -gt 0 } |
+    Select-Object DisplayName, UserPrincipalName, AccountEnabled,
+        @{n="Licenses"; e={ $_.AssignedLicenses.Count }}</pre>
+    <p><strong>Step 3: cross the two lists.</strong> The money rows are: disabled accounts still holding licenses, accounts for people who left, and users holding overlapping SKUs (an E5 on top of an E3, a standalone app license bundled into a suite they already have).</p>
+    <p><strong>Step 4: reclaim in the right order.</strong> Confirm with the team, remove the assignment, and let a full billing cycle prove nothing broke before you reduce the purchased count at renewal.</p>
+
+    <h2>Where the manual way breaks down</h2>
+    <ul>
+      <li><strong>Group-based licensing.</strong> Some assignments come from group membership, not direct assignment. Removing the license directly does nothing; you have to fix the group.</li>
+      <li><strong>Pagination and throttling.</strong> Graph pages results. A quick console one-liner on a big tenant silently returns a partial list, which is worse than no list.</li>
+      <li><strong>SKU names.</strong> SkuPartNumber strings like SPE_E5 do not read like the invoice. A maintained SKU lookup turns the report into something finance can act on.</li>
+    </ul>
+    <p>For the deeper version of this audit, purchased versus consumed per SKU with the full per-user assignment detail, see the companion guide on the <a href="microsoft-365-license-assignment-audit.html">license assignment audit</a>.</p>
+
+    <h2>Related guides</h2>
+    <ul>
+      <li><a href="microsoft-365-license-assignment-audit.html">Microsoft 365 license assignment audit: purchased vs. consumed</a></li>
+      <li><a href="find-inactive-microsoft-365-users.html">Find inactive Microsoft 365 users with Graph PowerShell</a></li>
+      <li><a href="check-mfa-status-microsoft-365.html">Check MFA registration status for Microsoft 365 users</a></li>
+      <li><a href="../store.html">The full store: every pack and printable</a></li>
+    </ul>
+
+    <div class="signup pack-promo">
+      <h2>The complete toolkit</h2>
+      <p>This guide teaches the approach. The Windows IT Admin Automation Pack is the finished version: five commented PowerShell scripts (bulk onboarding, stale account audit, M365 license audit, safe offboarding, group audit) with the error handling, logging, CSV exports, and dry-run modes worked out, plus a Quick-Start Guide and sample CSVs.</p>
+      <a class="button" href="https://payhip.com/b/pXhFW">Get the pack, $39 one time</a>
+      <p class="fine">One-time purchase, free v1.x updates, single-seat commercial license. Delivered instantly by Payhip.</p>
+    </div>
+
+    <div class="signup pack-promo">
+      <h2>Start with the free Triage Kit</h2>
+      <p>The Patch Tuesday Triage Kit is free: the one-page triage order with checkboxes, plus Get-WindowsUpdateHealth.ps1, a read-only script that flags pending reboots, stale hotfixes, and low disk space before they break your patch cycle.</p>
+      <a class="button" href="https://payhip.com/b/1vIyB">Get the free Triage Kit</a>
+      <p class="fine">Free download from Payhip, no card needed.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Patch Tuesday Plus &middot; Published every Tuesday. Curated for IT admins and security-minded pros.</p>
+  </div>
+</footer>
+
+</body>
+</html>
