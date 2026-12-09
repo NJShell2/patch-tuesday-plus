@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offboard an Active Directory user safely: the PowerShell checklist | Patch Tuesday Plus</title>
+<meta name="description" content="Offboard an AD user safely with PowerShell: disable first, record group memberships before you strip them, move to a leavers OU, revoke cloud sessions, and document every step.">
+<meta property="og:title" content="Offboard an Active Directory user safely: the PowerShell checklist">
+<meta property="og:description" content="Offboard an AD user safely with PowerShell: disable first, record group memberships before you strip them, move to a leavers OU, revoke cloud sessions, and document every step.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://njshell2.github.io/patch-tuesday-plus/guides/offboard-active-directory-user-safely.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../styles.css">
+<style>
+pre { background: #0f1622; color: #dbe7f5; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; line-height: 1.5; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+p code, li code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand">Patch Tuesday <span class="plus">Plus</span></p>
+    <p class="tagline">The week's security news that matters to people who run the network. Plain-spoken, no hype.</p>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#archive">Archive</a>
+      <a href="../index.html#signup">Daily email</a>
+      <a href="../store.html">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1>Offboard an Active Directory user safely: the PowerShell checklist</h1>
+    <p class="lede">Offboarding is the account task with the worst cost of a missed step. A leaver whose account stays enabled, whose group memberships stay intact, or whose cloud sessions stay alive is an incident on a timer. The safe pattern is boring on purpose: the same steps, in the same order, every time, with a record.</p>
+
+    <h2>The problem, in plain words</h2>
+    <p>The symptoms of ad hoc offboarding: an auditor finds enabled accounts for people who left months ago, a former employee's mailbox is still receiving mail, a manager cannot get to a leaver's files because nobody documented the handover, and once a year someone has to be re-created from scratch because their account was deleted the same day they left and it turns out they were coming back.</p>
+
+    <h2>The approach, in order</h2>
+    <p><strong>Step 1: disable the account immediately.</strong> This is the step that cannot wait for the paperwork.</p>
+    <p><strong>Step 2: record group memberships before you touch them.</strong> Export the list first. Restores, audits, and "who else had that access" questions all start here.</p>
+    <pre>Import-Module ActiveDirectory
+$user = Get-ADUser jdoe -Properties MemberOf, DisplayName
+$user.MemberOf | Sort-Object | Out-File ".\$($user.SamAccountName)-groups-before.txt"
+Disable-ADAccount -Identity $user
+Set-ADUser -Identity $user -Description "Left 2026-12-09, ticket 4821, disabled by IT"</pre>
+    <p><strong>Step 3: reset the password and stamp the record.</strong> A new random password plus a description with the date and ticket number turns the account from a mystery into a documented state.</p>
+    <p><strong>Step 4: strip the groups, move the account.</strong> Remove the memberships you just recorded, then move the object to a leavers OU where the restrictive policies live and the account ages out of everyone's way.</p>
+    <p><strong>Step 5: do the cloud half.</strong> Disabling AD does not kill existing Microsoft 365 sessions. Revoke the user's sign-in sessions, and handle the mailbox the way your policy says (shared mailbox conversion and manager access are the common patterns), with the decision written on the ticket.</p>
+    <p><strong>Step 6: schedule the deletion.</strong> Thirty to ninety days disabled and silent, per your retention policy, then delete. The gap is what saves you when the departure turns out to be a transfer.</p>
+
+    <h2>Where the manual way breaks down</h2>
+    <ul>
+      <li><strong>Order matters.</strong> Strip groups before recording them and the record is gone. Delete before the retention window and the comeback case becomes a rebuild.</li>
+      <li><strong>Every admin does it slightly differently.</strong> The fix is one script with the steps baked in, so the checklist is the tool, not a wiki page nobody opens.</li>
+      <li><strong>Edge cases multiply.</strong> Managers with direct reports, accounts that own scheduled tasks or services, users mid-litigation-hold. A good tool stops and asks instead of plowing through.</li>
+    </ul>
+
+    <h2>Related guides</h2>
+    <ul>
+      <li><a href="bulk-create-active-directory-users-csv-powershell.html">Bulk-create Active Directory users from a CSV with PowerShell</a></li>
+      <li><a href="find-stale-active-directory-user-accounts.html">Find stale Active Directory user accounts with PowerShell</a></li>
+      <li><a href="audit-active-directory-group-membership.html">Audit Active Directory group membership with PowerShell</a></li>
+      <li><a href="../store.html">The full store: every pack and printable</a></li>
+    </ul>
+
+    <div class="signup pack-promo">
+      <h2>The complete toolkit</h2>
+      <p>This guide teaches the approach. The Windows IT Admin Automation Pack is the finished version: five commented PowerShell scripts (bulk onboarding, stale account audit, M365 license audit, safe offboarding, group audit) with the error handling, logging, CSV exports, and dry-run modes worked out, plus a Quick-Start Guide and sample CSVs.</p>
+      <a class="button" href="https://payhip.com/b/pXhFW">Get the pack, $39 one time</a>
+      <p class="fine">One-time purchase, free v1.x updates, single-seat commercial license. Delivered instantly by Payhip.</p>
+    </div>
+
+    <div class="signup pack-promo">
+      <h2>Start with the free Triage Kit</h2>
+      <p>The Patch Tuesday Triage Kit is free: the one-page triage order with checkboxes, plus Get-WindowsUpdateHealth.ps1, a read-only script that flags pending reboots, stale hotfixes, and low disk space before they break your patch cycle.</p>
+      <a class="button" href="https://payhip.com/b/1vIyB">Get the free Triage Kit</a>
+      <p class="fine">Free download from Payhip, no card needed.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Patch Tuesday Plus &middot; Published every Tuesday. Curated for IT admins and security-minded pros.</p>
+  </div>
+</footer>
+
+</body>
+</html>
