@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report shared mailbox permissions in Exchange Online with PowerShell | Patch Tuesday Plus</title>
+<meta name="description" content="Report shared mailbox permissions with Exchange Online PowerShell: FullAccess and SendAs listed separately, inherited entries filtered out, and the 50 GB license trap flagged.">
+<meta property="og:title" content="Report shared mailbox permissions in Exchange Online with PowerShell">
+<meta property="og:description" content="Report shared mailbox permissions with Exchange Online PowerShell: FullAccess and SendAs listed separately, inherited entries filtered out, and the 50 GB license trap flagged.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://njshell2.github.io/patch-tuesday-plus/guides/shared-mailbox-permissions-report.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../styles.css">
+<style>
+pre { background: #0f1622; color: #dbe7f5; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; line-height: 1.5; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+p code, li code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand">Patch Tuesday <span class="plus">Plus</span></p>
+    <p class="tagline">The week's security news that matters to people who run the network. Plain-spoken, no hype.</p>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#archive">Archive</a>
+      <a href="../index.html#signup">Daily email</a>
+      <a href="../store.html">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1>Report shared mailbox permissions in Exchange Online with PowerShell</h1>
+    <p class="lede">Shared mailboxes accumulate trustees the way groups accumulate members: someone needed access during a vacation in 2023 and never lost it. A permissions report shows, for every shared mailbox, exactly who can read it and who can send as it, which are two different grants that most reviews mash together.</p>
+
+    <h2>The problem, in plain words</h2>
+    <p>The symptoms: a leaver still has FullAccess to the finance mailbox, nobody knows who can send as the company, and a mailbox that crossed 50 GB quietly needs a license it does not have. Shared mailboxes are where "temporary" access goes to become permanent.</p>
+
+    <h2>The approach</h2>
+    <p><strong>Step 1: list the shared mailboxes, then their FullAccess trustees.</strong> Filter out the inherited and system entries, or the report is noise:</p>
+    <pre>Connect-ExchangeOnline
+Get-Mailbox -RecipientTypeDetails SharedMailbox -ResultSize Unlimited |
+    ForEach-Object {
+        Get-MailboxPermission -Identity $_.PrimarySmtpAddress |
+            Where-Object { -not $_.IsInherited -and
+                           $_.User -notlike "NT AUTHORITY*" -and
+                           $_.User -notlike "S-1-5-*" }
+    } | Select-Object Identity, User, AccessRights</pre>
+    <p><strong>Step 2: report SendAs separately.</strong> SendAs lives in a different permission (recipient permissions, not mailbox permissions) and carries different risk: reading the finance mailbox is bad, sending as the finance mailbox is worse. Run <code>Get-RecipientPermission</code> for the same mailboxes and keep the two lists side by side, not merged.</p>
+    <p><strong>Step 3: add the size column.</strong> <code>Get-MailboxStatistics</code> gives each mailbox a size. A shared mailbox over 50 GB needs a license; that is a Microsoft rule that surprises people at the worst moment, usually during a migration.</p>
+    <p><strong>Step 4: review by owner.</strong> Each shared mailbox should have a business owner who can say yes or no to the trustee list. No owner is itself a finding.</p>
+
+    <h2>Where the manual way breaks down</h2>
+    <ul>
+      <li><strong>Inherited permissions drown the signal.</strong> Org-level defaults appear on every mailbox. Filtering IsInherited is the difference between a report and a phone book.</li>
+      <li><strong>Automapping hides access.</strong> FullAccess granted through a security group does not appear as a person; the review has to expand group trustees for the sensitive mailboxes.</li>
+      <li><strong>SendAs granted by other paths.</strong> Send on Behalf is a third, separate grant (on the mailbox's delegate list). A complete review names which of the three each trustee holds.</li>
+    </ul>
+
+    <h2>Related guides</h2>
+    <ul>
+      <li><a href="audit-entra-id-guest-accounts.html">Audit Entra ID guest accounts with PowerShell</a></li>
+      <li><a href="microsoft-365-license-assignment-audit.html">Microsoft 365 license assignment audit: purchased vs. consumed</a></li>
+      <li><a href="find-inactive-microsoft-365-users.html">Find inactive Microsoft 365 users with Graph PowerShell</a></li>
+      <li><a href="../store.html">The full store: every pack and printable</a></li>
+    </ul>
+
+    <div class="signup pack-promo">
+      <h2>The complete toolkit</h2>
+      <p>This guide teaches the approach. The Microsoft 365 &amp; Entra Admin Pack is the finished version: five read-only PowerShell reports (inactive users, MFA status, license assignment audit, Entra guests, shared mailboxes) with the Graph permissions, pagination, CSV exports, and staleness flags worked out, plus a Quick-Start Guide with the monthly review rhythm.</p>
+      <a class="button" href="https://payhip.com/b/jFcYM">Get the pack, $49 one time</a>
+      <p class="fine">One-time purchase, single-organization license. Every script only reads, exports CSV, and disconnects. Delivered instantly by Payhip.</p>
+    </div>
+
+    <div class="signup pack-promo">
+      <h2>Start with the free Triage Kit</h2>
+      <p>The Patch Tuesday Triage Kit is free: the one-page triage order with checkboxes, plus Get-WindowsUpdateHealth.ps1, a read-only script that flags pending reboots, stale hotfixes, and low disk space before they break your patch cycle.</p>
+      <a class="button" href="https://payhip.com/b/1vIyB">Get the free Triage Kit</a>
+      <p class="fine">Free download from Payhip, no card needed.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Patch Tuesday Plus &middot; Published every Tuesday. Curated for IT admins and security-minded pros.</p>
+  </div>
+</footer>
+
+</body>
+</html>
