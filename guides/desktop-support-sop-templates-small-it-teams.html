@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop support SOP templates for small IT teams | Patch Tuesday Plus</title>
+<meta name="description" content="How a one-to-five-person IT team writes desktop support SOPs that actually get used: one consistent layout, ticket notes that answer five questions, and a two-week adoption plan, one SOP per day.">
+<meta property="og:title" content="Desktop support SOP templates for small IT teams">
+<meta property="og:description" content="Stop letting procedures live in one person's head. SOP anatomy, ticket-note standards, and a two-week rollout for small IT teams.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://njshell2.github.io/patch-tuesday-plus/guides/desktop-support-sop-templates-small-it-teams.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../styles.css">
+<style>
+pre { background: #0f1622; color: #dbe7f5; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; line-height: 1.5; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+p code, li code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand">Patch Tuesday <span class="plus">Plus</span></p>
+    <p class="tagline">The week's security news that matters to people who run the network. Plain-spoken, no hype.</p>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#archive">Archive</a>
+      <a href="../index.html#signup">Daily email</a>
+      <a href="../store.html">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1>Desktop support SOP templates for small IT teams</h1>
+    <p class="lede">Every small IT team has the same quiet problem. The knowledge lives in one person's head. One tech builds workstations one way, another builds them a different way, and when the experienced tech is on holiday, the team discovers which procedures were never written down, all at once, under pressure.</p>
+
+    <h2>The problem, in plain words</h2>
+    <p>The symptoms are familiar: password resets that depend on who answers the phone, a leaver's access removed eventually and mostly, ticket notes that say "fixed it, user happy" and help nobody when the same fault returns in three months or an auditor asks how leavers were processed last March. You do not need an ITSM platform to fix this. You need the recurring work written down once, in one layout, so every tech does it the same good way.</p>
+
+    <h2>Start with the work that repeats</h2>
+    <p>For most desktop support teams the list is short and predictable: new workstation setup, new-hire IT setup, leaver IT exit, password reset with identity verification, printer deployment and troubleshooting, monthly patch validation, backup restore test, phishing report handling, lost or stolen laptop, software install request, escalation and handover, and on-call incident first response. Write those twelve first. Everything else can wait until the habit exists.</p>
+
+    <h2>One anatomy for every SOP</h2>
+    <p>A tech under pressure should never hunt for information. Every procedure gets the same sections, in the same order:</p>
+    <ul>
+      <li><strong>Purpose:</strong> one or two sentences on what "good" looks like when this is done.</li>
+      <li><strong>When to use it:</strong> the trigger, and just as important, when not to use it.</li>
+      <li><strong>Before you start:</strong> access, tools, and information you need in hand first.</li>
+      <li><strong>Procedure:</strong> numbered stages with real steps and real checks. Verify the encryption key is retrievable; do not assume it. Remove access item by item against a list; do not rely on memory.</li>
+      <li><strong>Escalation triggers:</strong> the stop conditions, written as part of the job rather than an admission of defeat. If identity verification fails on a password reset, the procedure says stop, and says what to do instead.</li>
+      <li><strong>Done when:</strong> a short checklist that defines finished, so "done" stops depending on who was on shift.</li>
+      <li><strong>Ticket note:</strong> a fill-in block, ready to paste, that records the work while it is fresh.</li>
+    </ul>
+
+    <h2>Ticket notes that answer five questions</h2>
+    <p>A useful ticket note answers: what was reported, what was found, what was done, how it was verified, and what happens next. Paste the template at the start of the work and fill in the brackets as you go; reconstructing it at the end of the day is how notes end up saying "fixed it." Include the uncomfortable templates too: password reset refused because verification failed, backup restore test failed, software request declined with an alternative offered, leaver equipment still outstanding. Those are the records you will be glad exist.</p>
+    <pre>Reported: [user, device, symptom, when it started]
+Found: [root cause or best evidence, with checks run]
+Done: [actions taken, in order]
+Verified: [how you confirmed the fix with the user or a test]
+Next: [follow-up, owner, and date, or "none, closing"]</pre>
+
+    <h2>Adopt one SOP per day for two weeks</h2>
+    <p>Documents in a folder change nothing. The rollout that works for a small team is deliberately light: one SOP per working day, 20 to 30 minutes. Read it together, localize the bracketed parts to your environment, name an owner, and agree it is the standard from today. Twelve SOPs, twelve working days, and the team has a shared way of working instead of twelve private ones. Keep one live version of each SOP and archive the old ones; two competing versions is the same as none. Review each SOP on a schedule, six months is a sane default, and log the review so the history an auditor asks for already exists.</p>
+
+    <h2>Related guides</h2>
+    <ul>
+      <li><a href="patch-tuesday-checklist-deployment-rings.html">Patch Tuesday checklist: deployment rings, gates, and a rollback plan</a></li>
+      <li><a href="offboard-active-directory-user-safely.html">Offboard an Active Directory user safely</a></li>
+      <li><a href="bulk-create-active-directory-users-csv-powershell.html">Bulk-create Active Directory users from a CSV with PowerShell</a></li>
+      <li><a href="../store.html">The full store: every pack and printable</a></li>
+    </ul>
+
+    <div class="signup pack-promo">
+      <h2>The twelve procedures, already written</h2>
+      <p>This guide is the method. The Desktop Support SOP and Ticket-Note Pack is the finished set: the twelve SOPs above as editable Word and Markdown files in one consistent layout, twenty copy-paste ticket-note templates mapped to them (including the refused, failed, and declined cases), a five-page Adoption Guide with the two-week rollout plan, an SOP index and review tracker that flags overdue reviews, and a blank SOP template so procedure thirteen matches the set. Written from desktop support practice; you localize the brackets to your environment.</p>
+      <a class="button" href="https://payhip.com/b/ZEhrw">Get the SOP Pack, $29 one time</a>
+      <p class="fine">One-time purchase, single-organization license. Delivered instantly by Payhip. The pack contains no scripts; its value is process and records.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Patch Tuesday Plus &middot; Published every Tuesday. Curated for IT admins and security-minded pros.</p>
+  </div>
+</footer>
+
+</body>
+</html>
