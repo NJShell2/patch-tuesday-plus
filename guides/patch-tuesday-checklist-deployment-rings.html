@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patch Tuesday checklist: deployment rings, gates, and rollback plan | Patch Tuesday Plus</title>
+<meta name="description" content="A practical Patch Tuesday checklist for MECM, Intune, and WSUS admins: a T-7 to T+14 monthly cadence, KEV-first prioritization, deployment rings with go/no-go gates, exceptions with expiry dates, and a rollback plan.">
+<meta property="og:title" content="Patch Tuesday checklist: deployment rings, gates, and rollback plan">
+<meta property="og:description" content="Run the monthly patch cycle the same way every month: cadence, prioritization, rings, gates, verification, exceptions, and rollback.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://njshell2.github.io/patch-tuesday-plus/guides/patch-tuesday-checklist-deployment-rings.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../styles.css">
+<style>
+pre { background: #0f1622; color: #dbe7f5; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; line-height: 1.5; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+p code, li code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand">Patch Tuesday <span class="plus">Plus</span></p>
+    <p class="tagline">The week's security news that matters to people who run the network. Plain-spoken, no hype.</p>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#archive">Archive</a>
+      <a href="../index.html#signup">Daily email</a>
+      <a href="../store.html">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1>Patch Tuesday checklist: deployment rings, gates, and a rollback plan</h1>
+    <p class="lede">Patch Tuesday itself is rarely the hard part. The updates install fine. The hard part is everything around them: which of this month's CVEs actually matters, who gets patched first, why restarts are still pending three weeks later, and what you agreed to skip, who approved it, and when that exception expires.</p>
+
+    <h2>The problem, in plain words</h2>
+    <p>If you are the solo admin or small team running patching for a school, clinic, small business, or MSP client, you probably improvise those answers every month, in email threads, under time pressure. Then a manager or an auditor asks "are we patched, and how do you know?" and the honest answer is a screenshot and a shrug. The fix is not a better deployment tool. MECM, Intune, and WSUS all deploy updates. The fix is a monthly operation you run the same way every time, with the decisions written down before the window opens.</p>
+
+    <h2>A monthly cadence that fits on one page</h2>
+    <p>Anchor every step to Patch Tuesday (T) so nothing depends on memory:</p>
+    <ul>
+      <li><strong>T-7 to T-1:</strong> confirm the maintenance window, freeze ring membership changes, check disk space and pending reboots on the machines that always waste the window, and send the heads-up notice.</li>
+      <li><strong>T (Patch Tuesday):</strong> read the release notes, sync your catalog, and triage. Do not deploy to production on day one unless something is actively exploited.</li>
+      <li><strong>T+1 to T+3:</strong> deploy to the test ring, watch for install failures, boot problems, and application breakage, then make the first go/no-go call.</li>
+      <li><strong>T+4 to T+10:</strong> roll through the production rings on schedule, send the restart reminders, and chase the machines still pending.</li>
+      <li><strong>T+11 to T+14:</strong> verify compliance from a report, not from hope. Log exceptions with owners and expiry dates, write the one-page month report, and close the cycle.</li>
+    </ul>
+
+    <h2>Prioritize by exploitation first, severity second</h2>
+    <p>A severity score alone will mislead you. A critical flaw nobody is exploiting can wait for the normal ring schedule; a medium flaw on CISA's Known Exploited Vulnerabilities (KEV) list cannot. A simple P0 to P3 rule works:</p>
+    <ul>
+      <li><strong>P0:</strong> on the KEV list, or exploited in the wild, on systems you run. Emergency process, pre-agreed approver, days not weeks.</li>
+      <li><strong>P1:</strong> critical severity on internet-facing or widely deployed software. First production ring, short deadline.</li>
+      <li><strong>P2:</strong> important severity, broad deployment. Normal ring schedule this month.</li>
+      <li><strong>P3:</strong> low severity or narrow exposure. This month if it rides along cleanly, next month if it does not.</li>
+    </ul>
+    <p>Write the priority, the owner, and the due date next to every CVE or KB in one tracker. If it is not in the tracker, it is not being managed; it is being remembered, which is a different and worse system.</p>
+
+    <h2>Deployment rings with written go/no-go gates</h2>
+    <p>Rings only protect you if a bad update actually stops at a gate. A workable small-team shape:</p>
+    <ul>
+      <li><strong>Ring 0, test:</strong> IT machines and a few representative systems. Gate: installs clean, reboots clean, core applications open.</li>
+      <li><strong>Ring 1, pilot:</strong> friendly users across departments, roughly 5 to 10 percent of the fleet. Gate: no pattern of failures or help-desk tickets tied to the update after an agreed soak time.</li>
+      <li><strong>Ring 2, broad:</strong> everyone else except the sensitive systems. Gate: compliance climbing on schedule, restart reminders going out.</li>
+      <li><strong>Ring 3, sensitive:</strong> finance, clinical, executive, or whatever cannot break during business hours. Last, with its own window and a named approver.</li>
+    </ul>
+    <p>Decide the gate criteria in advance, in writing. "We will see how it feels" is how a known-bad update reaches the whole fleet on a Friday.</p>
+
+    <h2>Exceptions expire, or they are not exceptions</h2>
+    <p>Every skipped update needs four fields: what was skipped, why, who approved the risk, and the date the exception expires. An exception with no expiry date is a permanent hole with paperwork. Review the exceptions log at the start of every cycle; expired exceptions either get patched or get re-approved by a human who knows they are re-approving them.</p>
+
+    <h2>The rollback decision, made before 2 a.m.</h2>
+    <p>Write the rollback triggers down while you are calm: for example, boot failures on more than a handful of machines, a core application broken with no workaround, or a vendor advisory confirming the defect. Name who can authorize a rollback, how the uninstall is deployed in your tool (MECM, Intune, or WSUS each do this differently), and how users are told. At 2 a.m. you should be executing a decision tree, not inventing one.</p>
+
+    <h2>Related guides</h2>
+    <ul>
+      <li><a href="find-stale-active-directory-user-accounts.html">Find stale Active Directory user accounts with PowerShell</a></li>
+      <li><a href="offboard-active-directory-user-safely.html">Offboard an Active Directory user safely</a></li>
+      <li><a href="check-mfa-status-microsoft-365.html">Check MFA status across Microsoft 365</a></li>
+      <li><a href="../store.html">The full store: every pack and printable</a></li>
+    </ul>
+
+    <div class="signup pack-promo">
+      <h2>The complete monthly operation, written down</h2>
+      <p>This guide is the outline. The Patch Tuesday Operations Kit is the finished system: a 16-page playbook (cadence calendar, prioritization matrix, ring schedule with go/no-go gates, MECM, Intune, and WSUS workflows, verification and audit evidence, exception handling, rollback decision tree, emergency out-of-band process, and a worked example month), a Patch Cycle Tracker workbook with overdue P0 and KEV flags, six editable communication templates from maintenance-window heads-up to the manager month report, and Get-PatchReadiness.ps1, a read-only readiness check for pending reboots, disk space, and client health.</p>
+      <a class="button" href="https://payhip.com/b/86dx3">Get the Operations Kit, $29 one time</a>
+      <p class="fine">One-time purchase, single-organization license. Delivered instantly by Payhip. Nothing in the kit patches a machine by itself; it makes the running of your tool repeatable and provable.</p>
+    </div>
+
+    <div class="signup pack-promo">
+      <h2>Start with the free Triage Kit</h2>
+      <p>The Patch Tuesday Triage Kit is free: the one-page triage order with checkboxes, plus Get-WindowsUpdateHealth.ps1, a read-only script that flags pending reboots, stale hotfixes, and low disk space before they break your patch cycle.</p>
+      <a class="button" href="https://payhip.com/b/1vIyB">Get the free Triage Kit</a>
+      <p class="fine">Free download from Payhip, no card needed.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Patch Tuesday Plus &middot; Published every Tuesday. Curated for IT admins and security-minded pros.</p>
+  </div>
+</footer>
+
+</body>
+</html>
