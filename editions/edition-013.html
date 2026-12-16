@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edition #13: Week of December 9 - December 15, 2026 - Patch Tuesday Plus</title>
+<meta name="description" content="Patch Tuesday Plus Edition #13: AI hacking tools mass-exploit the NemesIIS flaw against dozens of US government websites, Allstate finally admits AI-driven cyberattacks caused its outage, and MetLife confirms a data breach after a November cyberattack. December 9 - December 15, 2026.">
+<meta property="og:title" content="Edition #13: Week of December 9 - December 15, 2026 - Patch Tuesday Plus">
+<meta property="og:description" content="Patch Tuesday Plus Edition #13: AI hacking tools mass-exploit the NemesIIS flaw against dozens of US government websites, Allstate finally admits AI-driven cyberattacks caused its outage, and MetLife confirms a data breach after a November cyberattack. December 9 - December 15, 2026.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://njshell2.github.io/patch-tuesday-plus/editions/edition-013.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html">Patch Tuesday <span class="plus">Plus</span></a></p>
+    <p class="tagline">The week's security news that matters to people who run the network. Plain-spoken, no hype.</p>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#archive">Archive</a>
+      <a href="../index.html#signup">Daily email</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1>Edition #13: Week of December 9 - December 15, 2026</h1>
+    <p class="meta">Published Wednesday, December 16, 2026. Curated from TechCrunch Security (8 items); 0 new tracked alerts in the alert pipeline. Security Now episode 1109 aired in range, but its show notes could not be fetched this week, so this edition is built from TechCrunch Security alone.</p>
+<section class="edition-podcast" id="listen">
+  <h2 class="podcast-heading">Listen to this edition</h2>
+  <p class="podcast-meta">Marcus reads Edition #13 &middot; 11:13</p>
+  <audio controls preload="metadata" src="../audio/edition-013.mp3"></audio>
+  <div><button class="share-btn" type="button" data-share>Copy link to this episode</button></div>
+</section>
+
+    <p class="lede">AI-driven attacks owned this week. The NemesIIS flaw from last week's Patch Tuesday was mass-exploited within hours of disclosure, and an AI hacking tool hit at least 80 US government websites while roughly 1,800 more government servers still sit unpatched. Allstate finally admitted in an SEC filing that AI-driven cyberattacks caused its multiweek outage, and MetLife confirmed hackers stole data from its US benefits portal in a November attack. The insurance and benefits industry is taking hits from the same wave, and the FBI is dealing with a breach of its own hiring portal.</p>
+
+    <img src="../assets/edition-013/hero.png" alt="Dark illustration of a government web server room at night, rows of racks glowing amber while a wave of automated requests washes over the screens" class="hero-img">
+
+    <ul class="toc">
+      <li><a href="#patch-now">Patch now: the top 3</a></li>
+      <li><a href="#watch">Watch: the rest of the week's news</a></li>
+      <li><a href="#ignore">Ignore: noise, skip it</a></li>
+      <li><a href="#on-deck">On deck for next week</a></li>
+    </ul>
+
+    <h2 id="patch-now">Patch now: the top 3</h2>
+
+    <div class="card">
+      <span class="badge critical">Critical</span>
+      <h3>1. NemesIIS mass-exploited: AI hacking tool hits at least 80 US government websites</h3>
+      <img src="../assets/edition-013/patch-1.png" alt="A dark illustration of a government building at night with a web server glowing red, automated attack lines converging on it from many directions" class="card-img">
+      <p>The NemesIIS flaw from last week's edition, CVE-2026-142748, a CVSS 9.8 remote code execution flaw in .NET Framework on IIS, is now being mass-exploited. Microsoft released an emergency patch on December 8, but many site owners had no time to install it before hackers began exploiting the flaw within hours of disclosure. One unauthenticated HTTP request can run code on an IIS server with ASP.NET enabled, with no custom web application and no non-default configuration needed.</p>
+      <p>Security firms SOCRadar and InfraWatch detected hacks targeting at least 80 government systems using Artex, an AI-powered hacking tool that lets attackers largely automate their attacks. The researchers found the attacks because the hackers had left their own Artex systems exposed to the internet, which let researchers look inside and identify the targets. The firms did not name the affected agencies, but a Reuters review of the underlying data found NASA, the National Park Service, and the Department of Energy among the breached government domains. The US Patent Office confirmed a very limited breach. It is not clear who is behind the hacks, but both firms said the Artex hackers wrote their notes in Chinese.</p>
+      <p>The exposure is far wider than the 80 confirmed hits. Security researcher Anurag Sen told TechCrunch there are at least 1,800 vulnerable servers across the US government federal .gov domain that have not yet been patched, including police and 911 systems, emergency alert consoles, child support and health portals, water-quality platforms, and hundreds of government email servers. AI-powered hacking tools like Artex trade stealth for speed, pummeling sites with vast numbers of requests and exploiting simple flaws before human defenders can respond.</p>
+      <p>Who is affected: anyone running IIS with ASP.NET Framework exposed to the internet, especially government and public-sector sites, and anyone who has not yet installed the December 8 emergency patch.</p>
+      <div class="action"><strong>Action:</strong> Install the December 8 NemesIIS patch on every IIS server with ASP.NET Framework, and reboot so the fix takes effect. Then check IIS logs for exploitation attempts going back to December 8, especially unauthenticated requests that look automated. If you run a public-facing .gov or municipal site, assume it was probed and verify the patch actually landed.</div>
+    </div>
+
+    <div class="card">
+      <span class="badge critical">Critical</span>
+      <h3>2. Allstate finally admits AI-driven cyberattacks caused its multiweek outage</h3>
+      <img src="../assets/edition-013/patch-2.png" alt="A dark illustration of an insurance office at night, computer screens dark and offline while a lone agent works by lamplight" class="card-img">
+      <p>Allstate finally said the word. In a new SEC filing on December 15, the company revealed that its systems had been hit by what it now believes to be AI-driven cyberattacks, which forced it to take its applications offline and suspend access to other systems. The filing says Allstate identified periods of suspicious activity in its technology environment beginning November 18, 2026. The outage came to public attention just before Thanksgiving, when the Allstate website could no longer serve customers. Allstate's website went down again on December 10, and agents said their internal software was still impacted.</p>
+      <p>That admission ends three weeks of silence. Last week, chief executive Tom Wilson told agency owners in an internal video that the outage was a deliberate decision to shut systems down, calling it necessary and intentional, but never said what triggered it or whether the company had been attacked. The company still says it is investigating the full scope, nature, and impact of the incident, which are not yet known, and it says it does not believe the incident had or will have a material impact on its financial condition. It did not file anything with the SEC until now, and it still says the impacts are immaterial, even while promising to remediate losses that impacted customers.</p>
+      <p>Agents are the ones paying for the delay. Customers could not access their accounts, and agents could not quote insurance, bind policies, or access records. Allstate leadership acknowledged in a recent internal meeting that agencies incurred operating expenses during the outage and offered financial assistance ranging from a minimum of $500 per agent to a maximum of $15,000, averaging around $2,000 per agent. The filing also says Allstate is working with law enforcement and responding to inquiries from regulatory authorities.</p>
+      <p>Who is affected: Allstate customers and agents, and anyone watching how a major insurer handles a cyber incident. Allstate is not alone: Athene said hackers stole the personal information of a substantial number of people in a cyberattack involving AI hacking tools, and Principal Financial said it was still recovering from a cyberattack last week that kept some customers from accessing retirement accounts online.</p>
+      <div class="action"><strong>Action:</strong> No patch for your own network. If your organization buys insurance from Allstate, ask your agent what data, if any, was exposed, and watch for a customer notification. The lesson for your own incident communications is the one Allstate learned the hard way: a deliberate shutdown with no explanation frustrates the people who depend on the systems just as much as an accident does.</div>
+    </div>
+
+    <div class="card">
+      <span class="badge critical">Critical</span>
+      <h3>3. MetLife confirms data breach after November cyberattack</h3>
+      <img src="../assets/edition-013/patch-3.png" alt="A dark illustration of a benefits portal login screen at night, a red warning glow over a locked account icon" class="card-img">
+      <p>MetLife confirmed on December 15 that hackers stole information about its US customers during a cyberattack on November 18. In an SEC filing, the insurance and benefits provider said the attack did not affect its ability to provide benefits, but warned that information within its US group benefits portal was exposed. That portal is where people who receive healthcare, dental, and other insurance coverage through MetLife manage their benefits, personal information, and payment information.</p>
+      <p>It is unclear what specific types of data were stolen or how many individuals MetLife plans to notify. A MetLife spokesperson did not immediately respond to TechCrunch's request for comment. MetLife says it has over 100 million customers worldwide, which makes the unknown scope the thing to watch. This is the latest cyberattack on the financial services and benefits industry in recent months, amid a broader wave of hacks attributed to the recent proliferation of AI hacking tools. Those tools typically trade stealth for speed, letting hackers exploit simple flaws and smash-and-grab data before human defenders can respond. UK investment firms AJ Bell and Hargreaves Lansdown reported data thefts after separate cyberattacks in recent days.</p>
+      <p>Who is affected: MetLife's US group benefits customers, and anyone whose employer runs benefits through MetLife. The scope is unconfirmed, so treat it as open until MetLife discloses numbers.</p>
+      <div class="action"><strong>Action:</strong> If your organization offers MetLife benefits, warn staff to expect phishing that uses their benefits details as the lure, and watch for MetLife's notification with the data types and headcount. If staff reuse passwords between the benefits portal and work systems, get those changed now.</div>
+    </div>
+
+    <h2 id="watch">Watch: the rest of the week's news</h2>
+
+    <div class="card">
+      <h3>Government immigration systems exposed millions of passports and travel records</h3>
+      <p>Security researcher Eaton Zveare spent the past year alerting several countries to major weaknesses in their internet-facing immigration portals. The flaws in the web code on some countries' immigration login pages let anyone approve and deny visas, access vetting systems, read watchlists, and view the passport details of travelers, all without needing a valid account. Zveare said the bugs granted him control over the borders of multiple countries.</p>
+      <p>He found the back-end system for Nigeria's immigration portal exposed to the web through search results, then found the same class of flaw in Ethiopia, Fiji, Ghana, Sri Lanka, Zambia, and Nigeria again after a newly vibe-coded website went live. The systems exposed the personal information, passports, and visa applications of millions of people who traveled to those countries, including celebrities, business leaders, diplomats, UK and Danish royals, heads of state, prime ministers, and their national security advisers. In one case, hackers had already broken in and defaced part of the back end. The bugs are now fixed after several months of disclosures, and Zveare revealed his findings at Black Hat Europe 2026 in London. His warning: all it takes is one new vibe-coded system to cause a new disaster.</p>
+      <div class="action"><strong>Action:</strong> A supply chain and vendor note, not a patch. If your organization runs a public-facing portal built quickly with AI coding tools, get a human review of the login and access controls before it ships. Vibe-coded code ships fast, and so do its flaws.</div>
+    </div>
+
+    <div class="card">
+      <h3>FBI breach exposed personal information of 100,000 people, lawmaker says</h3>
+      <p>Rep. Jamie Raskin, the most senior Democrat on the House Judiciary Committee, said a September cyberattack on the FBI allowed hackers to steal the personal information of at least 100,000 people, and accused FBI Director Kash Patel of attempting to cover up a second data breach. The stolen data included security clearance files of White House staff, federal judges, congressional staff, and FBI agents. The ShinyHunters hacking and extortion group stole the records from the FBI's careers and job hiring portal by exploiting an unpatched vulnerability in the website. The data is said to have included names, addresses, job titles, and Social Security numbers.</p>
+      <p>Raskin also claims a second breach in November, affecting the National Crime Information Center, an FBI-run database with more than 18 million records of people and missing children used by law enforcement and federal prosecutors, was never formally disclosed. Raskin said the committee obtained information indicating Patel told FBI personnel to put nothing in writing about an investigation into the November breach, and called for the director to testify. An FBI spokesperson referred TechCrunch to a post in which the bureau said it notified Congress ahead of the legally mandated deadline. The second breach is unconfirmed by the FBI, so treat it as a lawmaker's claim until the bureau confirms or denies it.</p>
+      <div class="action"><strong>Action:</strong> If anyone on staff applied for an FBI job through the careers portal, warn them their personal information may be exposed and to watch for identity theft. Watch for Patel's testimony and for confirmation of the November breach.</div>
+    </div>
+
+    <div class="card">
+      <h3>Microsoft 365 outage hits Teams, SharePoint, and OneDrive in Europe</h3>
+      <p>Microsoft is investigating a new outage affecting Microsoft 365 services, including Teams, SharePoint Online, OneDrive for Business, Office for the Web, the Microsoft 365 admin center, Microsoft Defender for Office 365, and Microsoft Graph. Most reports came from Europe. The outage followed a weekend Azure outage that Microsoft said was a software component fault, not a cyberattack. Microsoft confirmed an issue affecting the Azure Front Door networking routing layer in West Europe and is investigating the root cause, tracked as MO1591835 in the Microsoft 365 admin center. The company is rerouting requests to alternative infrastructure, which is allowing some recovery, but full remediation will take time. Outlook was not listed among the affected services this time, unlike the November outage that took email and Teams down globally for over a day.</p>
+      <div class="action"><strong>Action:</strong> Check the Microsoft 365 admin center under MO1591835 for status if your users are affected, and have a fallback channel ready for Teams meetings. This one is a routing fault, not an attack, but your users cannot tell the difference, so communicate early.</div>
+    </div>
+
+    <div class="card">
+      <h3>The tracked set stays dry</h3>
+      <p>No new item has met the tracked-alert bar since September 29: no qualifying breaches, no actively exploited zero-days in enterprise software, no ransomware on critical targets, no major outages in the tracked set. This edition was built from TechCrunch Security, because that is where the week's real news landed. A quiet pipeline is not a quiet world.</p>
+      <div class="action"><strong>Action:</strong> Keep your normal patch cadence and use the calm in the pipeline to clear backlog. When volume returns, future editions will get meatier.</div>
+    </div>
+
+    <h2 id="ignore">Ignore: noise, skip it</h2>
+
+    <div class="card">
+      <h3>Video games like Tetris can hinder AI cyberattacks, researchers say</h3>
+      <p>Researchers found that video games like Tetris can hinder AI cyberattacks. Interesting research, no admin action item, and nothing to patch or configure. File it under curiosity and move on.</p>
+    </div>
+
+    <h2 id="on-deck">On deck for next week</h2>
+
+    <div class="card">
+      <ul>
+        <li><strong>NemesIIS patch uptake.</strong> At least 1,800 .gov servers were still unpatched when researchers checked. Watch patch numbers and any new waves of exploitation against unpatched IIS servers.</li>
+        <li><strong>Allstate scope.</strong> The SEC filing says the scope is still unknown. Watch for customer notifications and any disclosure about what data was taken.</li>
+        <li><strong>MetLife numbers.</strong> Watch for how many people MetLife notifies and what data types were stolen from the US group benefits portal.</li>
+        <li><strong>FBI second breach.</strong> Watch for confirmation of the November National Crime Information Center breach and for Director Patel's testimony.</li>
+        <li><strong>Microsoft 365 root cause.</strong> Watch for the root cause of the Azure Front Door routing issue in West Europe and for full remediation under MO1591835.</li>
+        <li><strong>Insurance wave.</strong> Athene, Principal Financial, AJ Bell, and Hargreaves Lansdown were all hit in the same wave. Watch for the common thread, if any, and for more names.</li>
+      </ul>
+    </div>
+
+    <div class="signup pack-promo" id="freekit">
+  <h2>Start with the free Triage Kit</h2>
+  <p>The Patch Tuesday Triage Kit is free: the one-page triage order with checkboxes, plus Get-WindowsUpdateHealth.ps1, a read-only script that flags pending reboots, stale hotfixes, and low disk space before they break your patch cycle.</p>
+  <a class="button" href="https://payhip.com/buy?s=1&cart_links%5B%5D=1vIyB&qty%5B1vIyB%5D=1">Get the free Triage Kit</a>
+  <p class="fine">Free download from Payhip, no card needed. Includes the checklist PDF, the script, and a quick-start README.</p>
+</div>
+
+    <div class="signup pack-promo" id="pack">
+  <h2>Automate the routine work</h2>
+  <p>Stop doing AD user management by hand. The Windows IT Admin Automation Pack gives you five PowerShell scripts for bulk onboarding, safe offboarding, stale account cleanup, group audits, and a Microsoft 365 license audit, plus a quick-start guide and sample CSVs. Built by a working IT desktop support engineer.</p>
+  <a class="button" href="https://payhip.com/b/pXhFW">Get the pack, $39 one time</a>
+  <p>Also new: the <a href="https://payhip.com/b/YFrg1">Windows Patch &amp; Endpoint Health Toolkit</a>, five read-only scripts for patch health, Windows 11 readiness, stale computer accounts, local admin audits, and failed-update reports. $49 one time. And for the cloud side: the <a href="https://payhip.com/b/jFcYM">Microsoft 365 &amp; Entra Admin Pack</a>, five read-only Graph reports (inactive users, MFA gaps, license waste, guests, shared mailboxes), $49.</p>
+  <p class="fine">One-time purchase, free v1.x updates, single-seat commercial license. Delivered instantly by Payhip.</p>
+</div>
+
+    <p><a href="../index.html">&larr; Back to home</a></p>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Patch Tuesday Plus &middot; Edition #13, week of December 9 - December 15, 2026. Curated for IT admins and security-minded pros. Plain-spoken, no hype.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.querySelector("[data-share]");
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var link = "https://njshell2.github.io/patch-tuesday-plus/editions/edition-013.html#listen";
+      function done(ok) {
+        btn.textContent = ok ? "Copied!" : "Copy failed";
+        setTimeout(function () { btn.textContent = "Copy link to this episode"; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(function () { done(true); }, function () { done(false); });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = link;
+        document.body.appendChild(ta);
+        ta.select();
+        try { done(document.execCommand("copy")); } catch (e) { done(false); }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+  function revealFromHash() {
+    if (location.hash !== "#listen") return;
+    var target = document.getElementById("listen");
+    if (!target) return;
+    target.scrollIntoView({ block: "center" });
+    target.classList.remove("flash");
+    void target.offsetWidth;
+    target.classList.add("flash");
+    setTimeout(function () { target.classList.remove("flash"); }, 2500);
+  }
+  window.addEventListener("hashchange", revealFromHash);
+  revealFromHash();
+})();
+</script>
+</body>
+</html>
