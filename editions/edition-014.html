@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edition #14: Week of December 16 - December 22, 2026 - Patch Tuesday Plus</title>
+<meta name="description" content="Patch Tuesday Plus Edition #14: AdvancedMD takes healthcare software used by 65,000 providers offline over a security concern, security chiefs say they are exhausted as AI-driven attacks scale, and Citizen Lab finds a zero-click WeChat exploit built by spyware vendor Candiru. December 16 - December 22, 2026.">
+<meta property="og:title" content="Edition #14: Week of December 16 - December 22, 2026 - Patch Tuesday Plus">
+<meta property="og:description" content="Patch Tuesday Plus Edition #14: AdvancedMD takes healthcare software used by 65,000 providers offline over a security concern, security chiefs say they are exhausted as AI-driven attacks scale, and Citizen Lab finds a zero-click WeChat exploit built by spyware vendor Candiru. December 16 - December 22, 2026.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://njshell2.github.io/patch-tuesday-plus/editions/edition-014.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html">Patch Tuesday <span class="plus">Plus</span></a></p>
+    <p class="tagline">The week's security news that matters to people who run the network. Plain-spoken, no hype.</p>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#archive">Archive</a>
+      <a href="../index.html#signup">Daily email</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1>Edition #14: Week of December 16 - December 22, 2026</h1>
+    <p class="meta">Published Wednesday, December 23, 2026. Curated from TechCrunch Security (3 items kept, 2 money-filtered items rescued into Watch); 0 new tracked alerts in the alert pipeline. Security Now episode 1110 aired in range, but its show notes could not be fetched this week, so this edition is built from TechCrunch Security, Citizen Lab, and Reuters reporting.</p>
+<section class="edition-podcast" id="listen">
+  <h2 class="podcast-heading">Listen to this edition</h2>
+  <p class="podcast-meta">Marcus reads Edition #14 &middot; 10:09</p>
+  <audio controls preload="metadata" src="../audio/edition-014.mp3"></audio>
+  <div><button class="share-btn" type="button" data-share>Copy link to this episode</button></div>
+</section>
+
+    <p class="lede">The AI attack wave kept rolling, and this week it hit the people who keep the lights on. Healthcare software used by 65,000 providers went offline over a security concern. The State Department took systems offline. Unemployment systems in nearly 40 states were hit. And the security chiefs defending all of it told TechCrunch they are exhausted, overwhelmed, and freaked out. The good news, such as it is: the fixes this week are the basics. Patch fast, enforce MFA, and check the update on every phone that runs WeChat.</p>
+
+    <img src="../assets/edition-014/hero.png" alt="Dark illustration of a hospital records room at night, monitors dark and offline while a lone clinician works from printed schedules by lamplight" class="hero-img">
+
+    <ul class="toc">
+      <li><a href="#patch-now">Patch now: the top 3</a></li>
+      <li><a href="#watch">Watch: the rest of the week's news</a></li>
+      <li><a href="#ignore">Ignore: noise, skip it</a></li>
+      <li><a href="#on-deck">On deck for next week</a></li>
+    </ul>
+
+    <h2 id="patch-now">Patch now: the top 3</h2>
+
+    <div class="card">
+      <span class="badge critical">Critical</span>
+      <h3>1. AdvancedMD takes healthcare software used by 65,000 providers offline over a security concern</h3>
+      <img src="../assets/edition-014/patch-1.png" alt="A dark illustration of a medical practice at night, a scheduling screen gone dark over an empty reception desk while patient files sit in paper stacks" class="card-img">
+      <p>AdvancedMD, a cloud-based healthcare software company, took all of its systems offline this week over what it calls a technical security concern. The outage hit its electronic health records software, used by about 65,000 practitioners across more than 14,000 medical practices in the United States, according to figures on the company's website. E-prescribing, telehealth, patient portals, and scheduling went down with it.</p>
+      <p>The company began investigating errors when users ran reports on Wednesday, December 16. The next day it said its systems were temporarily offline while the team investigated a security concern, and told users that sign-ins were paused as a precaution to protect their accounts. It said it had no restoration time yet. Later on Thursday it said it expected systems to stay offline until at least midday Friday, then pushed that to the end of the business day on Friday, December 18. AdvancedMD says it is working with external cybersecurity specialists to investigate and restore service securely. Redox, a healthcare data integration platform, disabled its connections to AdvancedMD as a precaution and said it would restore them only once it is safe to do so.</p>
+      <p>Clinicians affected by the outage have been sharing workarounds: printing out schedules, managing documentation in shared docs, and switching to temporary alternatives for billing and prescribing. This kind of outage can run long. Ascension suffered a six-week outage in 2024, Aprima's systems were down for nearly three weeks in 2021, and Allscripts' systems were taken offline for about eight days in 2018. AdvancedMD has not said what the security concern is, or whether patient data was involved, so treat the cause as unconfirmed until the company says more.</p>
+      <p>Who is affected: any practice running AdvancedMD, and any organization whose vendor can take its systems offline as a precaution with no restoration time.</p>
+      <div class="action"><strong>Action:</strong> If you run AdvancedMD, activate your downtime procedures now: printed schedules, paper charting, and a temporary prescribing path, and watch the company's status page for updates. For everyone else, this is the week to confirm your own EHR or SaaS vendor has a downtime plan you have actually tested, and to know who to call when the vendor goes quiet.</div>
+    </div>
+
+    <div class="card">
+      <span class="badge critical">Critical</span>
+      <h3>2. The defenders are running on empty as AI-driven attacks scale</h3>
+      <img src="../assets/edition-014/patch-2.png" alt="A dark illustration of a tired security analyst at a desk late at night, three monitors full of alerts glowing while the office sits empty behind them" class="card-img">
+      <p>TechCrunch spoke with nearly a dozen security leaders from corporations, tech and communications companies, cybersecurity defense, and incident response this week. The words they used were exhausted, overwhelmed, and freaked out. One executive at a cybersecurity company said they had not slept without Ambien for two or three weeks because more incidents keep happening. Another said the stress is the worst it has ever been.</p>
+      <p>The cause is not one attack but a pile-up. Autonomous hacking tools like Artex, Cairn, and Sapper let anyone rapidly exploit easy flaws, and they trade stealth for speed, pummeling login pages with password guesses until they find an account without multi-factor authentication. Private equity budget cuts and mass layoffs have drained the talent pool, and the Trump administration has cut and furloughed hundreds of workers at CISA, the US cybersecurity defense agency. Incident response firms are so overwhelmed that big firms are turning away hack victims, some dealing with a three- to fourfold increase in workload. The UK government's cybersecurity advisory unit expects an increase in frequency and intensity of cyber threats in 2027 as AI tools make attacks easier, and says there is a realistic possibility of critical systems becoming more vulnerable to advanced threat actors by 2027 if companies change nothing.</p>
+      <p>There is one hopeful note in the piece. One executive said this wave could force companies to cut the time they take to patch from months to hours. Another security chief said there is a light at the end of the tunnel, and urged companies to keep doing the security basics.</p>
+      <p>Who is affected: every organization with internet-facing logins, unpatched servers, or a security team running lean. That is most of us.</p>
+      <div class="action"><strong>Action:</strong> Enforce MFA on every login page, no exceptions. That is the single cheapest control against the credential-stuffing wave these tools run. Shorten your patch cycle for internet-facing systems from weeks to days, and if you have not already, check your IIS servers for the December 8 NemesIIS patch from last week's edition. If your incident response retainer is with a big firm, confirm they still have capacity before you need them.</div>
+    </div>
+
+    <div class="card">
+      <span class="badge high">High</span>
+      <h3>3. BADFRIEND: a zero-click WeChat exploit, already fixed, check your phones</h3>
+      <img src="../assets/edition-014/patch-3.png" alt="A dark illustration of a smartphone on a desk at night, a chat app open with an unaccepted friend request glowing while code runs silently behind it" class="card-img">
+      <p>Citizen Lab at the University of Toronto reported on December 17 that commercial spyware vendor Candiru built a zero-click exploit chain against WeChat on Android, which it calls BADFRIEND. A friend request the target never accepted was enough to run attacker code inside WeChat. The victim only had to open WeChat, or switch to it from another app.</p>
+      <p>The chain uses six separate bugs, none of them memory corruption. Two sit on Tencent's servers: a profile-picture URL validation flaw, and an XML injection flaw that let an attacker smuggle a crafted username into the friend-request message. Four sit in the Android app, including a SQL injection in the friend-request flow and an outdated copy of the SQLCipher encryption library, fixed upstream as CVE-2026-51936 in SQLCipher 4.15.0 on April 28, 2026, but still shipped inside WeChat. Citizen Lab rebuilt the chain end to end and ran its own code on WeChat 8.0.79 and 8.0.77. The researchers also say the exploit tooling may have been built with AI help.</p>
+      <p>Citizen Lab found the exploit panel by accident in late September, while mapping Candiru infrastructure for a separate investigation: an internet-exposed server in Israel on a Candiru-linked IP address, with detailed logs. The logs show the exploit was fired at phone numbers in Israel, Finland, China, and Yemen, but the researchers assess the server was most likely used for development, testing, or product demonstrations, not by a customer, and no victim infection has been confirmed. Tencent was notified on October 1, and the first app fixes appeared on October 8 in a re-release of 8.0.79. Anyone on WeChat for Android should be on version 8.0.80 or later.</p>
+      <p>Who is affected: anyone with WeChat on Android, especially staff who use it for work contacts. Tencent says WeChat has more than 1.4 billion monthly users.</p>
+      <div class="action"><strong>Action:</strong> Confirm every Android phone that runs WeChat is on version 8.0.80 or later. If your organization uses WeChat for business contact, push the update through your MDM now and tell staff to ignore friend requests they do not recognize. The hole is closed, but only on updated phones.</div>
+    </div>
+
+    <h2 id="watch">Watch: the rest of the week's news</h2>
+
+    <div class="card">
+      <h3>The NemesIIS wave keeps spreading: State Department, Justice Department, unemployment systems</h3>
+      <p>Reuters reported on December 17 that the US State Department took some of its systems offline following a potential security incident, according to an internal memo. The department's Cyber Incident Response Team is investigating, and the affected systems will stay offline while investigation and remediation work continues. The department did not confirm a breach, and Reuters could not establish the cause, severity, or impact. Treat it as a potential incident, not a confirmed breach, until the department says more.</p>
+      <p>The Justice Department confirmed on December 16 that hackers breached a legacy emergency communications system it was already phasing out. The system is now offline, and the department said there were no major service disruptions. And the Wall Street Journal reported that the wave of attacks had affected close to 40 state unemployment insurance systems, with unemployment websites offline in at least eight states. Maryland's governor declared a state of emergency after the state's unemployment systems went down.</p>
+      <div class="action"><strong>Action:</strong> The December 8 NemesIIS patch from last week's edition is still the priority for anyone running IIS. Watch for State Department confirmation and for unemployment systems coming back state by state.</div>
+    </div>
+
+    <div class="card">
+      <h3>AT&amp;T pays $59 million to 43 states over two 2024 breaches</h3>
+      <p>New York Attorney General Letitia James announced a coalition of 42 other states secured $59 million from AT&amp;T, plus commitments to update and strengthen its cybersecurity practices, over two data breaches in 2024. A cache of scrambled AT&amp;T data published online in 2024 contained information on about 73 million current and former customers, including 39 million Social Security numbers, plus names, home addresses, dates of birth, and account passcodes. AT&amp;T first denied the data belonged to the company, then confirmed a breach but said it could not identify the source of the leak. Months later AT&amp;T disclosed a second, unrelated breach, after a hacker stole call and text message records of nearly all of its customers over a six-month window from a cloud storage account. The company said it would notify some 110 million customers. US Army soldier Cameron John Wagenius pleaded guilty to the second hack.</p>
+      <div class="action"><strong>Action:</strong> AT&amp;T mass-reset customer passcodes in 2024, but the data is still out there. If staff are AT&amp;T customers, remind them to watch for identity theft and phishing that uses their old account details.</div>
+    </div>
+
+    <div class="card">
+      <h3>One investor says do not fear the AI security apocalypse</h3>
+      <p>Andreessen Horowitz AI investor Martin Casado told TechCrunch that, of all the things that bother him about AI, cybersecurity does not scare him. Casado's background is in distributed computing and cybersecurity for the Department of Defense, and he invented software-defined networking. His argument: anybody can be the world's best hacker now, but anybody can also be the world's best defender, and the industry has the runbooks to handle it. He compares the moment to Y2K, when patching systems caused downtime but left things more secure, and says the industry will end up with much more secure systems as a result. He adds one caveat: he is not an expert on other AI risks, such as AI-powered bioweapons, and has no opinion there.</p>
+      <div class="action"><strong>Action:</strong> File the reassurance next to the exhausted CISOs in Patch Now 2, and trust the evidence in your own logs rather than either speech.</div>
+    </div>
+
+    <div class="card">
+      <h3>ChatGPT memory kept sensitive details for 37% of users studied</h3>
+      <p>A Bloomberg analysis published December 16 found that ChatGPT's memory feature saved sensitive personal details for 37% of the 581 users it studied. Bloomberg analyzed more than 12,000 memories ChatGPT saved about those users between February 2024 and February 2026, from a Rutgers University dataset of over one million ChatGPT messages. The saved details included medical diagnoses, sexual orientation, gender identity, HIV status, and political views. Health was the most common category: one in five people had a health or medical memory. Nearly all memories were saved without the user asking. OpenAI said in 2024 it would steer the chatbot away from remembering things like health details; the company now says sensitive information can be remembered to personalize responses. Note the limits: the participants were paid crowdworkers in four countries, not a representative sample of ChatGPT users.</p>
+      <p>Separately, former OpenAI staff say a Hugging Face hack report omitted key security lapses. That is a claim by former staff, not a confirmed finding, so treat it as unconfirmed.</p>
+      <div class="action"><strong>Action:</strong> Tell staff not to paste health or personal details into ChatGPT. Check Settings, Personalization, Memory, and delete what should not be there. If your organization uses ChatGPT, use a business workspace, where OpenAI says content is not used for training.</div>
+    </div>
+
+    <div class="card">
+      <h3>North Korean hackers stole a record $7.4 billion in cryptocurrency in 2026</h3>
+      <p>TechCrunch reported on December 16 that North Korean hackers stole a record $7.4 billion in cryptocurrency in 2026. That is the scale of state-backed theft this year, and it keeps climbing.</p>
+      <div class="action"><strong>Action:</strong> If your organization touches cryptocurrency, review wallet controls and who holds the keys. Otherwise, note the scale and move on.</div>
+    </div>
+
+    <div class="card">
+      <h3>The tracked set stays dry</h3>
+      <p>No new item has met the tracked-alert bar since September 29: no qualifying breaches, no actively exploited zero-days in enterprise software, no ransomware on critical targets, no major outages in the tracked set. This edition was built from TechCrunch Security, Citizen Lab, and Reuters reporting, because that is where the week's real news landed. A quiet pipeline is not a quiet world.</p>
+      <div class="action"><strong>Action:</strong> Keep your normal patch cadence and use the calm in the pipeline to clear backlog. When volume returns, future editions will get meatier.</div>
+    </div>
+
+    <h2 id="ignore">Ignore: noise, skip it</h2>
+
+    <div class="card">
+      <h3>The word apocalypse</h3>
+      <p>The word apocalypse showed up in two stories this week, once as a warning and once as a dismissal. Ignore the word. The attacks are real and ordinary: unpatched servers, missing MFA, stolen credentials, and spyware built from six small bugs chained together. Plan for those, not for a movie ending.</p>
+    </div>
+
+    <h2 id="on-deck">On deck for next week</h2>
+
+    <div class="card">
+      <ul>
+        <li><strong>AdvancedMD restoration and cause.</strong> Watch for the systems coming back, and for what the security concern actually was.</li>
+        <li><strong>State Department confirmation.</strong> Watch for confirmation of a breach, or a statement that the potential incident was something else.</li>
+        <li><strong>Unemployment systems recovery.</strong> Watch for systems coming back state by state, and for Maryland's recovery.</li>
+        <li><strong>NemesIIS patch uptake.</strong> Watch patch numbers and any new waves of exploitation against unpatched IIS servers.</li>
+        <li><strong>AT&amp;T commitments.</strong> Watch for the security changes AT&amp;T agreed to make, and whether the 110 million notifications go out.</li>
+        <li><strong>WeChat 8.0.80 adoption.</strong> Watch for wider reporting on BADFRIEND and for any sign of real-world targeting beyond the test panel.</li>
+      </ul>
+    </div>
+
+    <div class="signup pack-promo" id="freekit">
+  <h2>Start with the free Triage Kit</h2>
+  <p>The Patch Tuesday Triage Kit is free: the one-page triage order with checkboxes, plus Get-WindowsUpdateHealth.ps1, a read-only script that flags pending reboots, stale hotfixes, and low disk space before they break your patch cycle.</p>
+  <a class="button" href="https://payhip.com/buy?s=1&cart_links%5B%5D=1vIyB&qty%5B1vIyB%5D=1">Get the free Triage Kit</a>
+  <p class="fine">Free download from Payhip, no card needed. Includes the checklist PDF, the script, and a quick-start README.</p>
+</div>
+
+    <div class="signup pack-promo" id="pack">
+  <h2>Automate the routine work</h2>
+  <p>Stop doing AD user management by hand. The Windows IT Admin Automation Pack gives you five PowerShell scripts for bulk onboarding, safe offboarding, stale account cleanup, group audits, and a Microsoft 365 license audit, plus a quick-start guide and sample CSVs. Built by a working IT desktop support engineer.</p>
+  <a class="button" href="https://payhip.com/b/pXhFW">Get the pack, $39 one time</a>
+  <p>Also new: the <a href="https://payhip.com/b/YFrg1">Windows Patch &amp; Endpoint Health Toolkit</a>, five read-only scripts for patch health, Windows 11 readiness, stale computer accounts, local admin audits, and failed-update reports. $49 one time. And for the cloud side: the <a href="https://payhip.com/b/jFcYM">Microsoft 365 &amp; Entra Admin Pack</a>, five read-only Graph reports (inactive users, MFA gaps, license waste, guests, shared mailboxes), $49.</p>
+  <p class="fine">One-time purchase, free v1.x updates, single-seat commercial license. Delivered instantly by Payhip.</p>
+</div>
+
+    <p><a href="../index.html">&larr; Back to home</a></p>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Patch Tuesday Plus &middot; Edition #14, week of December 16 - December 22, 2026. Curated for IT admins and security-minded pros. Plain-spoken, no hype.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.querySelector("[data-share]");
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var link = "https://njshell2.github.io/patch-tuesday-plus/editions/edition-014.html#listen";
+      function done(ok) {
+        btn.textContent = ok ? "Copied!" : "Copy failed";
+        setTimeout(function () { btn.textContent = "Copy link to this episode"; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(function () { done(true); }, function () { done(false); });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = link;
+        document.body.appendChild(ta);
+        ta.select();
+        try { done(document.execCommand("copy")); } catch (e) { done(false); }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+  function revealFromHash() {
+    if (location.hash !== "#listen") return;
+    var target = document.getElementById("listen");
+    if (!target) return;
+    target.scrollIntoView({ block: "center" });
+    target.classList.remove("flash");
+    void target.offsetWidth;
+    target.classList.add("flash");
+    setTimeout(function () { target.classList.remove("flash"); }, 2500);
+  }
+  window.addEventListener("hashchange", revealFromHash);
+  revealFromHash();
+})();
+</script>
+</body>
+</html>
