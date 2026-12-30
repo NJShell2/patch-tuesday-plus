@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edition #15: Week of December 23 - December 29, 2026 - Patch Tuesday Plus</title>
+<meta name="description" content="Patch Tuesday Plus Edition #15: Cloudflare reports a 3,000% jump in incident response calls as AI hacking takes off, Springer Nature takes its publishing platforms offline over a cybersecurity incident, and Asia-Pacific ends 2026 on high cyber alert. December 23 - December 29, 2026.">
+<meta property="og:title" content="Edition #15: Week of December 23 - December 29, 2026 - Patch Tuesday Plus">
+<meta property="og:description" content="Patch Tuesday Plus Edition #15: Cloudflare reports a 3,000% jump in incident response calls as AI hacking takes off, Springer Nature takes its publishing platforms offline over a cybersecurity incident, and Asia-Pacific ends 2026 on high cyber alert. December 23 - December 29, 2026.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://njshell2.github.io/patch-tuesday-plus/editions/edition-015.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html">Patch Tuesday <span class="plus">Plus</span></a></p>
+    <p class="tagline">The week's security news that matters to people who run the network. Plain-spoken, no hype.</p>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#archive">Archive</a>
+      <a href="../index.html#signup">Daily email</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1>Edition #15: Week of December 23 - December 29, 2026</h1>
+    <p class="meta">Published Wednesday, December 30, 2026. Curated from TechCrunch Security (6 items kept, 1 money item filtered out); 0 new tracked alerts in the alert pipeline. Security Now episode 1111 aired in range, a year-in-review recap; its show notes could not be fetched this week, so this edition is built from TechCrunch Security and Springer Nature's own statements.</p>
+<section class="edition-podcast" id="listen">
+  <h2 class="podcast-heading">Listen to this edition</h2>
+  <p class="podcast-meta">Marcus reads Edition #15 &middot; 12:06</p>
+  <audio controls preload="metadata" src="../audio/edition-015.mp3"></audio>
+  <div><button class="share-btn" type="button" data-share>Copy link to this episode</button></div>
+</section>
+
+    <p class="lede">The holiday week did not slow the AI attack wave down. Cloudflare says calls to its incident response team jumped 3,000% in December as attackers used AI tools to move faster and hit the softest targets first. Springer Nature, the publisher of Nature, took its platforms offline for five days over a cybersecurity incident. And across Asia-Pacific, a string of breaches put millions of people's personal information at risk, from government portals in Japan to hospitals in Singapore. The fixes this week are unglamorous and mostly free: inventory what you have exposed, lock down the systems nobody watches, and check your vendors before they go dark on you.</p>
+
+    <img src="../assets/edition-015/hero.png" alt="Dark illustration of a security operations center on a quiet holiday night, one analyst at a glowing wall of alerts while the rest of the office sits dark and empty" class="hero-img">
+
+    <ul class="toc">
+      <li><a href="#patch-now">Patch now: the top 3</a></li>
+      <li><a href="#watch">Watch: the rest of the week's news</a></li>
+      <li><a href="#ignore">Ignore: noise, skip it</a></li>
+      <li><a href="#on-deck">On deck for next week</a></li>
+    </ul>
+
+    <h2 id="patch-now">Patch now: the top 3</h2>
+
+    <div class="card">
+      <span class="badge high">High</span>
+      <h3>1. Cloudflare reports a 3,000% jump in cyberattack response calls in December as AI hacking takes off</h3>
+      <img src="../assets/edition-015/patch-1.png" alt="A dark illustration of a server room with a wall of warning lights, a small forgotten staging server glowing red at the far end while the main racks run normally" class="card-img">
+      <p>Cloudflare says calls to its cyberattack response team have increased by 3,000% since December 1, as hackers increasingly use autonomous AI tools to carry out their attacks. The company disclosed the figure in a blog post about its REACT Incident Response Unit, which it launched in October 2025 to pair attack victims with seasoned responders. The attacks are being carried out by various threat actors, including nation-states, which are using these tools to compromise government targets. Cloudflare was asked for more detailed data and did not immediately respond, so treat the 3,000% figure as a single-sourced vendor claim until it is corroborated.</p>
+      <p>The useful part of the post is where the attacks are landing. Cloudflare says AI-powered attacks tend to go after the places where defenses are weakest first, and that means staging, development, test, and quality-assurance sites are increasingly being targeted. These non-production environments often lack the stricter monitoring, patching, or access controls found in production systems. The company puts it plainly: non-production systems need production-level security, or better yet an identity-gated edge to protect them. Its blog post also walks through an anonymized real attack showing how AI tools iterate through techniques and work through massive credential lists until something works.</p>
+      <p>For scale, Cloudflare says its infrastructure was used to stop an average of 190 billion suspicious network requests a day in the second quarter of 2025. That number counts requests flagged as suspicious or potentially malicious, not individual attacks. Reuters separately reported that cyber firms are now having to turn hack victims away as the number of AI-powered hacks surges, which matches what last week's edition heard from exhausted security chiefs.</p>
+      <p>Who is affected: any organization with staging, test, or QA environments reachable from the internet, which is most of us.</p>
+      <div class="action"><strong>Action:</strong> Inventory every domain, subdomain, and API endpoint you own, including shadow IT, legacy domains, and new properties. Then give your non-production systems production-level security: patch them on the same schedule, put them behind the same access controls, and if you can, put an identity-gated edge in front of them. A forgotten staging server with a default password is now the front door.</div>
+    </div>
+
+    <div class="card">
+      <span class="badge high">High</span>
+      <h3>2. Springer Nature cyber incident keeps major publishing platforms offline for five days</h3>
+      <img src="../assets/edition-015/patch-2.png" alt="A dark illustration of a university library at night, rows of empty shelves and dark reading screens while a single researcher works from a stack of printed journals" class="card-img">
+      <p>Springer Nature, the publisher of the science journal Nature, found evidence of a cybersecurity incident on December 24 and proactively shut down several of its digital platforms. Nature, SpringerLink, BioMed Central, Palgrave, and Snapp, the submission system used by more than 1,000 journals, went offline. The company posted a short statement on LinkedIn on Christmas Day saying it was investigating with outside specialists, and its chief publishing officer emailed users on December 26 to apologize and say teams were working around the clock.</p>
+      <p>On December 29, five days after the incident was detected, Springer Nature confirmed in a press release that nature.com and SpringerLink are back online and all published research content is accessible again to read and download. Publishing of research papers resumes this week. But manuscript submission is not back yet: Snapp and the manuscript sites for Nature and Nature Communications were still showing errors on December 29, and the company says further functionality will be reintroduced on a rolling basis, with news about submissions in the coming days. Authors and reviewers were granted additional time to submit and revise manuscripts and complete peer reviews.</p>
+      <p>The company says there is no evidence that research records have been impacted, and its December 25 statement said there was no evidence customer data had been impacted. What it has not said is what caused the incident, who was behind it, or whether ransomware was involved. No extortion group had claimed the incident when reporting went out, and the company has not called it an attack in its own statements. Treat the cause as unconfirmed until Springer Nature says more.</p>
+      <p>Who is affected: researchers, universities, and libraries that depend on Springer Nature for reading and publishing, and any organization whose single-vendor dependency can go dark for five days with no notice.</p>
+      <div class="action"><strong>Action:</strong> If your organization relies on Springer Nature, confirm reading access is restored and tell authors with submissions due to contact editors directly rather than waiting on Snapp. Keep local copies of anything you need to cite this week. For everyone else, this is the week to ask which of your own single-vendor dependencies would leave you stranded for five days, and whether you have a fallback.</div>
+    </div>
+
+    <div class="card">
+      <span class="badge high">High</span>
+      <h3>3. Asia-Pacific ends 2026 on high cyber alert</h3>
+      <img src="../assets/edition-015/patch-3.png" alt="A dark illustration of a world map glowing on a dark screen, warning markers lighting up across East Asia while a payment terminal and an ID card sit on the desk below" class="card-img">
+      <p>Asia ends 2026 on high cyber alert after a suspected AI-assisted attack hit China's payment sector and a string of data breaches put millions of people's personal information at risk across the region. More than 50 third-party payment firms in China were reportedly hit by AI-assisted cyberattacks during Christmas week, with at least one business suffering losses of hundreds of thousands of dollars. These are the first reported cases in China since a rise in AI-linked cyberattacks on financial systems worldwide in late September, according to the Caixin report TechCrunch cites.</p>
+      <p>The China attacks highlight a risk in enterprise resource planning software, which businesses use to manage operations including accounting and payments. Many of the affected companies used software from providers such as Kingdee and Yonyou, as well as services that connect corporate systems directly to banks. The attackers are believed to have compromised internal business systems and used those banking connections to initiate unauthorized transactions. It remains unclear whether vulnerabilities in the software itself played a role, or which AI tools were used, and Chinese financial authorities reportedly called for stronger cybersecurity safeguards last week. Treat the AI link as suspected, not confirmed.</p>
+      <p>The breaches kept coming elsewhere in the region. Japan disclosed two incidents on Christmas Day: a breach involving Mynaportal, its online platform for public services, that could have exposed data on 300,000 people, including national identification numbers and bank account numbers, and a breach at Japan Post Bank that took its international remittance website offline. South Korea's customs authorities said on December 25 that a suspected AI-linked attack may have compromised the personal information of roughly 860,000 travelers, state-owned power company KEPCO said a November breach had exposed more than 460 documents including six sets of classified military documents, and Yonsei University announced a security incident on December 24. In Singapore, healthcare provider NHG and health technology agency Synapxe said on December 24 that unauthorized access to an internal system had exposed personal data belonging to around 1.1 million people, though medical records and financial details were unaffected. Australia Post said in a December 23 update that stolen customer information had been put up for sale online.</p>
+      <p>Who is affected: any organization doing business in Asia-Pacific, and any company whose ERP software or bank connections touch the region.</p>
+      <div class="action"><strong>Action:</strong> If you run Kingdee or Yonyou ERP software, or services that connect corporate systems directly to banks, review those integrations and access controls this week and watch for vendor statements. If you have staff or customers in the region, expect phishing that uses the breached personal data, and remind people that a message quoting their real ID number can still be fake.</div>
+    </div>
+
+    <h2 id="watch">Watch: the rest of the week's news</h2>
+
+    <div class="card">
+      <h3>Vodafone UK cyberattack affects fewer than 25,000 customers</h3>
+      <p>Vodafone announced that a cyberattack on December 22 compromised limited information about some customers. Fewer than 25,000 customers were affected, said Vodafone, which operates the largest mobile phone network in the United Kingdom. The company said an unauthorized third party accessed limited information about some customers, that it notified affected customers directly about the incident, the information that may have been accessed, its response, and steps they can take to protect themselves. It also said it notified law enforcement and regulators and has detected no further suspicious activity since the incident. The exact scope of what limited information means has not been specified, so treat the details as unconfirmed beyond the company's statement.</p>
+      <div class="action"><strong>Action:</strong> If your organization manages Vodafone UK accounts, watch for direct notices from the carrier and pass them on to affected staff. Expect phishing that references the incident.</div>
+    </div>
+
+    <div class="card">
+      <h3>North Korean crypto hacks reportedly powered by AI and social engineering</h3>
+      <p>The Wall Street Journal reports that North Korean hackers had compromised the computers of at least five workers at the crypto exchange Binance, even before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall. The Journal says it reviewed data from servers tied to a North Korean operation the FBI has dubbed FaceStealer, which the FBI says has resulted in more than $400 million in stolen crypto. The data reportedly includes information stolen from more than 1,400 victims. The hackers used a variety of AI tools developed by American companies, including Google's Gemini, Anthropic's Claude, OpenAI's ChatGPT, and xAI's Grok, with AI involved in nearly every stage of the hacks, but they also rely on classic social engineering. One crypto founder described being tricked into a video meeting during which his computer was compromised and his face was recorded, then hearing from contacts who believed they had video calls with him that also resulted in compromised computers and stolen crypto. Binance told the Journal it was aware of the breaches and had addressed them at the time. All of this is single-sourced to the Journal's reporting, so treat the details as reported, not independently confirmed.</p>
+      <div class="action"><strong>Action:</strong> If your organization touches cryptocurrency, review wallet controls, who holds the keys, and how staff verify video calls before sharing screens or installing anything. A familiar face on a call is no longer proof of who is on the other end.</div>
+    </div>
+
+    <div class="card">
+      <h3>Google adds guardrails to stop Gemini from weakening cryptography</h3>
+      <p>Google says it is adding guardrails to prevent its latest Gemini AI models from being used to break widely used cryptographic schemes. The company is updating its generative AI policy to make it explicit that using its models to reduce the security of widely used cryptography is prohibited, and updating its latest Gemini models, starting with Carbon and Neon, to prevent them from being used to break cryptographic schemes, weaken the hardness assumptions underlying cryptography, or reduce the gap between computational complexity classes in ways that impact cryptography. The move follows extensive discussions with defenders and engagement with the US government, and comes after Anthropic and OpenAI said they had discovered weaknesses in some of the cryptography that protects the internet, while also saying those weaknesses are not an immediate threat to the public. Google says the restrictions should only affect a limited number of very specific requests, and that Gemini users should still be able to port code to post-quantum cryptography and secure software with cryptographic libraries. It also acknowledged Gemini may offer some unnecessary refusals and said it will keep refining the safeguards to reduce false positives.</p>
+      <div class="action"><strong>Action:</strong> No admin action this week. If your developers use Gemini for security work, expect occasional refusals on cryptography questions and have a fallback plan for legitimate defensive work, like porting code to post-quantum cryptography.</div>
+    </div>
+
+    <div class="card">
+      <h3>Security Now 1111 looks back at the biggest security stories of 2026</h3>
+      <p>Security Now episode 1111, which aired December 29, is the show's annual best-of episode. Leo Laporte and Steve Gibson look back at the year's biggest stories: MongoBleed and its 87,000 exposed MongoDB servers, OpenClaw, Cisco sounding the alarm that the CVE pipeline is collapsing, the Hugging Face AI incident, the first fully AI-run ransomware attack, the PHP catastrophe, the $6.3 billion Binance heist, the SSHole OpenSSH flaw, and whether AI cracked quantum crypto. Most of these stories were covered in earlier editions of this site when they broke. The show notes could not be fetched this week, so nothing new is quoted here.</p>
+      <div class="action"><strong>Action:</strong> If any of those 2026 stories passed you by, the episode is a useful year-end catch-up. Check the ones you missed against your own patch history, especially MongoBleed and the OpenSSH flaw.</div>
+    </div>
+
+    <div class="card">
+      <h3>The tracked set stays dry</h3>
+      <p>No new item has met the tracked-alert bar since September 29: no qualifying breaches, no actively exploited zero-days in enterprise software, no ransomware on critical targets, no major outages in the tracked set. This edition was built from TechCrunch Security and Springer Nature's own statements, because that is where the week's real news landed. A quiet pipeline is not a quiet world.</p>
+      <div class="action"><strong>Action:</strong> Keep your normal patch cadence and use the calm in the pipeline to clear backlog. When volume returns, future editions will get meatier.</div>
+    </div>
+
+    <h2 id="ignore">Ignore: noise, skip it</h2>
+
+    <div class="card">
+      <h3>A Dutch court bans the sale of Meta's smart glasses</h3>
+      <p>A Dutch court banned the sale of Meta's internet-connected glasses, citing public privacy risks. A key complaint is that the wearables violate people's privacy by not allowing them to opt out of recordings. It is a consumer privacy ruling about a gadget, not an enterprise patching issue.</p>
+    </div>
+
+    <div class="card">
+      <h3>The label "suspected AI"</h3>
+      <p>The words suspected AI showed up in front of three different attacks this week, in China, in South Korea, and in Singapore. In each case the AI link is unconfirmed, and in Singapore the health minister said AI may have been involved although its involvement has yet to be confirmed. Ignore the label and read the attack: compromised business systems, stolen credentials, and unauthorized transactions are the same problems with or without AI attached.</p>
+    </div>
+
+    <h2 id="on-deck">On deck for next week</h2>
+
+    <div class="card">
+      <ul>
+        <li><strong>Springer Nature Snapp restoration and cause.</strong> Watch for manuscript submission coming back, and for what the incident actually was.</li>
+        <li><strong>Cloudflare's December surge.</strong> Watch whether the incident response call volume holds into January, and whether Cloudflare shares more data behind the 3,000% figure.</li>
+        <li><strong>Asia-Pacific ERP statements.</strong> Watch for statements from Kingdee and Yonyou, and for whether the payment-sector attacks spread beyond China.</li>
+        <li><strong>Vodafone scope details.</strong> Watch for what limited information actually means, and for regulator findings.</li>
+        <li><strong>Google Gemini guardrails in practice.</strong> Watch for reports of false refusals on legitimate defensive security work, and for how the safeguards hold up.</li>
+      </ul>
+    </div>
+
+    <div class="signup pack-promo" id="freekit">
+  <h2>Start with the free Triage Kit</h2>
+  <p>The Patch Tuesday Triage Kit is free: the one-page triage order with checkboxes, plus Get-WindowsUpdateHealth.ps1, a read-only script that flags pending reboots, stale hotfixes, and low disk space before they break your patch cycle.</p>
+  <a class="button" href="https://payhip.com/buy?s=1&cart_links%5B%5D=1vIyB&qty%5B1vIyB%5D=1">Get the free Triage Kit</a>
+  <p class="fine">Free download from Payhip, no card needed. Includes the checklist PDF, the script, and a quick-start README.</p>
+</div>
+
+    <div class="signup pack-promo" id="pack">
+  <h2>Automate the routine work</h2>
+  <p>Stop doing AD user management by hand. The Windows IT Admin Automation Pack gives you five PowerShell scripts for bulk onboarding, safe offboarding, stale account cleanup, group audits, and a Microsoft 365 license audit, plus a quick-start guide and sample CSVs. Built by a working IT desktop support engineer.</p>
+  <a class="button" href="https://payhip.com/b/pXhFW">Get the pack, $39 one time</a>
+  <p>Also new: the <a href="https://payhip.com/b/YFrg1">Windows Patch &amp; Endpoint Health Toolkit</a>, five read-only scripts for patch health, Windows 11 readiness, stale computer accounts, local admin audits, and failed-update reports. $49 one time. And for the cloud side: the <a href="https://payhip.com/b/jFcYM">Microsoft 365 &amp; Entra Admin Pack</a>, five read-only Graph reports (inactive users, MFA gaps, license waste, guests, shared mailboxes), $49.</p>
+  <p class="fine">One-time purchase, free v1.x updates, single-seat commercial license. Delivered instantly by Payhip.</p>
+</div>
+
+    <p><a href="../index.html">&larr; Back to home</a></p>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Patch Tuesday Plus &middot; Edition #15, week of December 23 - December 29, 2026. Curated for IT admins and security-minded pros. Plain-spoken, no hype.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.querySelector("[data-share]");
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var link = "https://njshell2.github.io/patch-tuesday-plus/editions/edition-015.html#listen";
+      function done(ok) {
+        btn.textContent = ok ? "Copied!" : "Copy failed";
+        setTimeout(function () { btn.textContent = "Copy link to this episode"; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(function () { done(true); }, function () { done(false); });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = link;
+        document.body.appendChild(ta);
+        ta.select();
+        try { done(document.execCommand("copy")); } catch (e) { done(false); }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+  function revealFromHash() {
+    if (location.hash !== "#listen") return;
+    var target = document.getElementById("listen");
+    if (!target) return;
+    target.scrollIntoView({ block: "center" });
+    target.classList.remove("flash");
+    void target.offsetWidth;
+    target.classList.add("flash");
+    setTimeout(function () { target.classList.remove("flash"); }, 2500);
+  }
+  window.addEventListener("hashchange", revealFromHash);
+  revealFromHash();
+})();
+</script>
+</body>
+</html>
